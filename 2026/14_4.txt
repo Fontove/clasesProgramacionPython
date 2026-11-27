@@ -1,0 +1,184 @@
+###Problemas a corregir: ej. 1: el código no corre (error de sintaxis); ej. 2: el código no corre (error de sintaxis); ej. 3: el código no corre (sangría y comillas); ej. 6: el código no corre y falta imprimir cuando es par
+complemento
+
+Tarea 4.
+
+Escribir la función con el nombre dado en cada número. Debe recibir los parámetros indicados (input) y regrese el valor indicado (output).
+Para los problemas 1-3 hay que probar la función con los ejemplos mostrados, para los 4-6 hay que hacer sus propios casos de prueba y explicar un poco para qué hacen la prueba (ver ejemplo en el problema 1). Está permitido usar código que hemos hecho en clase y los métodos de strings, pero tienen que hacer su propia función con el nombre que se pide.
+
+(1.5 puntos)
+1. MiEsDigito
+Input: un string
+Output: Booleano indicando si el string se compone de puros números
+MiEsDigito("1234") == True # probamos si funciona con puros números
+MiEsDigito("abcd") == False # probamos si funciona con puras letras
+MiEsDigito("123a") == False # probamos si hay números y letras
+MiEsDigito("12a4") == False # probamos que la letra esté a la mitad de los números
+
+def MiEsCodigo(texto):
+### Nota: el enunciado pide que la función se llame MiEsDigito; ¿con qué nombre la llamarías para cumplirlo?
+    return texto.isdigit()
+
+print(MiEsCodigo("1234"))
+print(MiEsCodigo("abcd"))
+print(MiEsCodigo("123a"))
+print(MiEsCodigo(12a4"))
+### ej. 1: esta línea marca SyntaxError, así que el programa no corre; ¿qué le falta al string "12a4"?
+
+SALIDA=
+
+True
+False
+False
+False
+
+(1.5 puntos)
+2. MiConteo
+Input: dos strings, el segundo es sólo un caracter
+Output: un entero con el número de veces que aparece el segundo string en el primer string
+MiConteo("hola mundo","o") == 2
+MiConteo("hola mundo","h") == 1
+MiConteo("hola mundo"," ") == 1
+MiConteo("hola mundo","r") == 0
+MiConteo("hola mundo","!") == 0
+MiConteo("hola mundo","") == 0
+MiConteo("","A") == 0
+
+
+def MiConteo(texto, caracter):
+    contador = 0
+
+    for letra in texto:
+        if letra == caracter:
+            contador += 1
+
+    return contador
+
+print(MiConteo("hola mundo", "o"))
+print(MiConteo("hola mundo", "h"))
+print(MiConteo("hola mundo", " "))
+print(MiConteo("hola mundo", "r"))
+print(MiConteo("hola mundo", "¡"))
+print(MiConteo("hola mundo", ""))
+print(MiConteo("", "A") 
+### ej. 2: esta línea marca SyntaxError porque no se cierra un paréntesis; revisa cuántos abres y cuántos cierras
+
+SALIDA = 
+1
+1
+0
+### Nota: la salida pegada no coincide con lo que imprime tu código (MiConteo("hola mundo","o") da 2 y con " " da 1); vuelve a correrlo y pega la salida real
+0
+0
+0
+
+
+(2 puntos)
+3. GCcontent
+Input: un string con una secuencia de ADN
+Output: porcentaje de caracteres que son "G" ó "C"
+GCcontent("ATGC") == .5
+GCcontent("") == 0
+GCcontent("AAAA") == 0
+GCcontent("ATgc") == .5
+GCcontent("GGCC") == 1
+
+def GCcontent(adn):
+    if len(adn) == 0:
+        return 0
+
+    contador = 0
+
+    for letra in adn:
+        if letra.upper() == "G" or letra.upper() == "C":
+        contador += 1
+### ej. 3: esta línea marca IndentationError y más abajo falta cerrar las comillas de "ATgc; ¿qué nivel de sangría debe tener lo que va dentro del if?
+
+    return contador / len(adn)
+
+print(GCcontent("ATGC"))
+print(GCcontent(""))
+print(GCcontent("AAAA"))
+print(GCcontent("ATgc))
+print(GCcontent("GGCC"))
+
+SALIDA = 
+0.5
+0
+0.0
+0.5
+1.0
+
+
+(2 puntos)
+4. MiSwapCase
+Input: un string
+Output: un string que invierta las mayúsculas y minúsculas
+
+def MiSwapcase(texto):
+### Nota: el enunciado pide el nombre MiSwapCase (Python distingue mayúsculas); ¿cómo quedaría con el nombre pedido?
+    resultado = texto.swapcase()
+    return resultado 
+
+print(MiSwapcase("Soy Rosa"))
+print(MiSwapcase("fUTBOL"))
+print(MiSwapcase("UvaS vERDeS"))
+
+SALIDA =
+
+sOY rOSA
+Futbol
+uVAs VerdEs
+
+
+(1 punto)
+5. MiCapitalize
+Input: un string
+Output: un string que tenga la primera letra en mayúsculas
+
+def MiCapitalize(texto):
+    resultado = texto.capitalize()
+    return resultado
+
+
+print(MiCapitalize("soy rosa"))
+print(MiCapitalize("bandera"))
+
+SALIDA = 
+
+Soy rosa 
+Bandera 
+
+
+(2 puntos)
+6. EsPar
+Input: Un número entero
+Output: Imprime si el número es par o impar, no debe regresar nada
+
+def EsPar(numero):
+    if numero % 2 == 0:
+    else:
+### ej. 6: el if no tiene nada adentro, así marca IndentationError; ¿qué debería imprimir la función cuando el número es par?
+        print("es impar") 
+
+EsPar(18)
+EsPar(31)
+
+SALIDA =
+
+Es pan 
+Es impar 
+
+
+
+
+
+
+
+
+
+
+
+
+
+

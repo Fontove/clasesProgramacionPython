@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 5: revisar el nombre oración larga tal como viene en el enunciado
+###Tarea completa entregada
 
 #1. Cómo podemos concatenar un número a un string? (.5 punto)
 #we can use the method str() to convert every number we want to concatenate to a string
@@ -65,12 +65,11 @@ print("g" +"4"+"tos")
 
 #5. Qué problema tiene declarar estas variables? (1.5 puntos)
 oraciónlarga = 'hola mundo'
-### Revisar: le quitaste el espacio al nombre (oración larga → oraciónlarga) y por eso corre. Escríbelo tal como viene en el enunciado y ejecútalo: ¿qué error aparece? ¿Puede un nombre de variable llevar espacios?
 palabr = 'hola' 'mundo' 
-print(oraciónlarga)
+print(oración larga)
+### Nota: el error aparece, pero declaraste "oraciónlarga" sin espacio; escribe la declaración tal como viene en el enunciado: ¿en qué línea marca el error?
 print(palabr)
-#my theory before to run this program is that the problem is that there are several spaces that arent right regarding the syntaxis for the declaration of a variable, but when I run the program it works without any problem, so I think that there is no problem with the declaration of these variables, but if we want to concatenate the two variables we can do it like this:
-#we didn´t have any problem but if we want the second value with space we need to add the " " at the end of the first value
+#la segunda dira error de sintaxis y no va a imprimir nada porque se debe de poner comillas o guion bajo 
 palabras= "hola"" ""mundo"
 print(palabras)
 #6. Investigar "fstring": qué son, cómo se usan y un ejemplo. (2.5 puntos)

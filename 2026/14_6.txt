@@ -1,0 +1,98 @@
+###Problemas a corregir: ej. 1: la segunda función no corre (errores de sintaxis y nombre distinto al llamarla); ej. 3: código genético incompleto
+Tarea 6.
+
+(3 puntos)
+1. Construye una lista que funcione como un conjunto (set). Esto es, construye una función a la que le pasas una lista y un elemento que agregar pero sólo lo agregue si no existe dentro de la lista, también hay que hacer una función que agregue valores (si la llave no existe hay que agregarla y si ya existe hay que sobre-escribir su valor).
+
+def AgregarSiNoExiste(lista,elemento):
+    if elemento not in lista:
+        lista.append(elemento)
+    else:
+        print(f"El elemto '{elemento}' ya existe, no se agrego")
+    return lista
+
+mi_lista = [1, 2, 3]
+AgregarSiNoExiste(mi_lista, 4)
+print(mi_lista)
+
+AgregarSiNoExiste(mi_lista, 2)
+print(mi_lista)
+
+SALIDA = 
+1, 2, 3, 4
+### Nota: la salida pegada no coincide con lo que imprime tu código (print de una lista muestra corchetes, falta el segundo print y el mensaje dice "elemto"); vuelve a correrlo y pega la salida real
+El elemento '2' ya existe, no se agrego
+
+def AgregaOSobrescribe(llaves, valores, nueva_llave, nuevo_valor):
+    if nueva_llave in llaves:
+       posicion = 
+### ej. 1: esta función no corre: hay líneas partidas (posicion = / valores[posicion] =), comillas y corchetes sin cerrar en llaves y valores, y la llamas AgregarOSobrescribir aunque se define como AgregaOSobrescribe; ¿cómo queda cada instrucción en una sola línea?
+llaves.index(nueva_llave)
+        valores[posicion] =
+nuevo_valor
+    else:
+        llaves.append(nueva_llave)
+        valores.append(nuevo_valor)
+
+llaves = ["uno, "dos"]
+valores = [1, 2}
+AgregarOSobrescribir(llaves, valores, "tres", 3)
+AgregarOSobrescribir(llaves, valores, "dos", 2)
+print(llaves)
+print(valores)
+
+SALIDA =
+
+['uno', 'dos', 'tres']
+[1, 2, 3]
+
+
+
+(4 puntos)
+2. Construye dos listas que funcionen juntas como un diccionario. Por ejemplo, simular el diccionario 
+d = {'uno':1, 'dos':2, 'tercero':3}
+Utilizando las listas debe poder responder
+"la llave uno, tiene valor 1"
+Sugerencia, usar el método index de las listas para buscar la llave y luego el índice para buscar el valor correspondiente.
+
+>>> def BuscarEnDiccionario(llaves, valores, llave_buscada):
+...     if llave_buscada in llaves:
+...         posicion = llaves.index(llave_buscada)
+...         valor_encontrado = valores[posicion]
+...         return f"La llave {llave_buscada}, tiene valor {valor_encontrado}"
+...     else:
+...         return "Esa llave no existe en el diccionario."
+...         
+>>> lista_llaves = ['uno', 'dos', 'tercero']
+>>> lista_valores = [1, 2, 3]
+>>> print(BuscarEnDiccionario(lista_llaves, lista_valores, "uno"))
+La llave uno, tiene valor 1
+>>> print(BuscarEnDiccionario(lista_llaves, lista_valores, "cuatro"))
+Esa llave no existe en el diccionario.
+
+
+
+(3 puntos)
+3. Hacer una función que convierta un string con nucleótidos en la proteína correspondiente. Sugerencia, crea un diccionario del código genético. Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3.
+
+def traducir_proteinas(secuencia):
+...     codigo_genetico = {"AUG": "metionina", "UUU": "Fenilalanina", "UUC": "F\
+enilalanina", "UAA": "*", "UAG": "*", "UGA": "*"}
+### ej. 3: el diccionario del código genético está incompleto (solo tiene 6 codones), ¿qué saldría al traducir una secuencia con GCU o CCC?
+...     proteina = ""
+...     if len(secuencia) % 3 != 0:
+...         print("Advertencia: La secuencia no es multiplo de 3. Ignoran las l\
+etras restantes.")
+...     for i in range(0, len(secuencia), 3):
+...         codon = secuencia[i:i+3]
+...         if codon in codigo_genetico:
+...                     proteina += codigo_genetico[codon] + "-"
+...                     if codigo_genetico[codon] == "*":
+...                         break
+...         else:
+...             proteina += "desconocido-"
+...     return proteina.strip("-")
+...     
+>>> mi_secuencia = "AUGUUUUAA"
+>>> print(traducir_proteinas(mi_secuencia))
+metionina-Fenilalanina-*

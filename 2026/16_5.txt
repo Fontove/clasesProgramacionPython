@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 6: falta la explicación del formato
+###Tarea completa entregada
 Tarea 5.
 
 Dado el archivo fasta, hacer un programa con las siguientes funcioens
@@ -83,4 +83,3 @@ archivo.close()
 if total_bases > 0:
     print(f"GC total del archivo: {total_gc / total_bases:.2f}")
      
-### ej. 6: falta; hay que explicar el formato de archivo que te tocó (nombre, extensión, para qué se usa, sus reglas y un ejemplo)

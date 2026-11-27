@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 2: no usa dos listas como se pide
+###Tarea completa entregada
 Tarea 6.
 
 (3 puntos)
@@ -36,6 +36,12 @@ if __name__ == "__main__":
     print(agregar_valor(diccionario_lista, "uno", 100))  # Sobreescribe
     print("Lista como diccionario:", diccionario_lista)
 Lista como diccionario: ['uno', 100, 'dos', 2]
+
+
+
+
+
+
 (4 puntos)
 2. Construye dos listas que funcionen juntas como un diccionario. Por ejemplo, simular el diccionario 
 d = {'uno':1, 'dos':2, 'tercero':3}
@@ -43,43 +49,26 @@ Utilizando las listas debe poder responder
 "la llave uno, tiene valor 1"
 Sugerencia, usar el método index de las listas para buscar la llave y luego el índice para buscar el valor correspondiente.
 
+llaves = ['uno', 'dos', 'tercero']
+valores = [1, 2, 3]
 
+def buscar(llaves, valores, llave):
+    if llave in llaves:
+        posicion = llaves.index(llave)
+        print("la llave", llave, "tiene valor", valores[posicion])
+    else:
+        print("la llave", llave, "no existe")
 
-def agregar_o_actualizar(lista_datos, clave, valor):
-### Se pedían dos listas que trabajen juntas (una de llaves y otra de valores); ¿cómo usarías index para buscar la llave y luego su valor?
-    """
-    Recibe una lista alternada [clave1, valor1, clave2, valor2, ...]
-    Busca la clave: si existe → actualiza su valor
-                   si no existe → agrega clave y valor al final
-    """
-    for i in range(0, len(lista_datos), 2):
-        if lista_datos[i] == clave:
-            lista_datos[i + 1] = valor
-            return f"La llave '{clave}', tiene valor {valor}"
-    lista_datos.append(clave)
-    lista_datos.append(valor)
-    return f"La llave '{clave}', tiene valor {valor}"
-if __name__ == "__main__":
-    mi_lista = []
-    print(agregar_o_actualizar(mi_lista, "uno", 1))
-    print(agregar_o_actualizar(mi_lista, "dos", 2))
-    print(agregar_o_actualizar(mi_lista, "tres", 3))
-    print(agregar_o_actualizar(mi_lista, "uno", 100))
+buscar(llaves, valores, 'uno')
+buscar(llaves, valores, 'dos')
+buscar(llaves, valores, 'tercero')
+buscar(llaves, valores, 'cuarto')   
 
-    print("\nLista final:", mi_lista)
-
-
-La llave 'uno', tiene valor 1
-La llave 'dos', tiene valor 2
-La llave 'tres', tiene valor 3
-La llave 'uno', tiene valor 100
-
-Lista final: ['uno', 100, 'dos', 2, 'tres', 3]
-
-
-
-
-
+ = [''uno'', ''dos'', ''tercero''].py"'
+la llave uno tiene valor 1
+la llave dos tiene valor 2
+la llave tercero tiene valor 3
+la llave cuarto no existe
 
 (3 puntos)
 3. Hacer una función que convierta un string con nucleótidos en la proteína correspondiente. Sugerencia, crea un diccionario del código genético. Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3.

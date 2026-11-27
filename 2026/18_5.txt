@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 2: números de línea incorrectos; ej. 3: el código no corre solo; ej. 4: números de línea incorrectos y no detecta el atg en minúsculas; ej. 5: no calcula ni imprime el GC total; ej. 6: falta la explicación del formato
+###Problemas a corregir: ej. 2: números de línea incorrectos; ej. 3: el código no corre solo; ej. 4: números de línea incorrectos y no detecta el atg en minúsculas; ej. 5: no calcula ni imprime el GC total
 Tarea 5.
 
 Dado el archivo fasta, hacer un programa con las siguientes funciones
@@ -121,4 +121,6 @@ if not linea.startswith(">") and linea.strip() != "":
     # Contar el total de nucleótidos
     total = total + len(linea.strip())
 ### ej. 5: falta calcular el GC total con esos contadores e imprimirlo al final en el formato "GC total del archivo: <GC>"
-### ej. 6: falta; hay que explicar el formato que te tocó (BED): nombre, extensión, para qué se usa, sus reglas y un ejemplo
+
+6. Para el formato que te toca, explicar el nombre, extensión del archivo, para qué se usa, en qué consiste (qué reglas debe seguir el archivo para cumplir el formato) y un ejemplo. 
+https://youtu.be/7366Ghwbmug?si=pcDFdjep2ZcwRjBV

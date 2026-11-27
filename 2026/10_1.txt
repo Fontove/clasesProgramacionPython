@@ -1,10 +1,16 @@
-###Problemas a corregir: ej. 1: pregunta sin responder; ej. 3: punto sin resolver
+###Problemas a corregir: ej. 3c: el código no corre por la sangría; ej. 3c: no se llega a "hOlA" partiendo de "HoLa"
 Tarea1
 
 1. Cómo podemos concatenar un número a un string? (.5 punto)
-### Esta pregunta quedó sin responder. ¿Qué pasa si intentas unir directamente un número con un texto? ¿Qué podrías hacer con el número antes de concatenarlo?
 
+lo más recomendable es usar interpolación de cadenas (f-strings o template literals) o convertir el número a texto explícitamente antes de unirlo.
 
+¿Qué pasa si intentas unir directamente un número con un texto?
+ocurre un error o se congela el código 
+### Nota: ¿de verdad se congela? Prueba "hola" + 5 y lee el mensaje: ¿qué tipo de error aparece?
+
+¿Qué podrías hacer con el número antes de concatenarlo?
+ convertir el número a texto explícitamente antes de unirlo.
 
 
 2. De qué tipo son las variables justifica la respuesta (1.5 puntos)
@@ -21,23 +27,40 @@ g = True * 0 (int)
 3. Manipulando la variable palabra (concatenando y con los métodos de strings), convertirla (2 puntos)
 
 a. cambiar algunas letras por números
-palabra = "hola"
-en "Ho14"
 
+palabra='hola'
+palabra_convertir=palabra.replace("o","3")
+print(palabra_convertir)
+
+h3la
+### Nota: el enunciado pide llegar a "Ho14" y tu resultado es "h3la"; ¿qué letras tendrías que cambiar (y cuál poner en mayúscula) para obtenerlo?
 
 b. remover espacios
-palabra = " hola"
+sin_espacios_totales='  hola'
+sin_espacios=sin_espacios_totales.replace(" ","")
+print(sin_espacios)
+
+palabra = "  hola"
 en "hola"
 
 c. cambiar mayúsculas y minúsculas
-  palabra = "HoLa"
-en "hOlA"
+ palabra.upper()
+### ej. 3c: así como está no corre (IndentationError: unexpected indent); revisa el espacio al inicio de esta línea
+palabra.lower()
+print(palabra.upper())
+print(palabra.lower())
 
+HOLA
+hola
+### ej. 3c: el enunciado pide partir de "HoLa" y obtener "hOlA"; ejecuta tu código: ¿alguna de tus salidas da eso? ¿Qué método invierte cada letra?
 
 d. poner la primera en mayúscula
-palabra = "hola"
-en "Hola"
-### El punto 3 quedó sin resolver: solo copiaste el enunciado. ¿Qué código o método de strings usarías para cada transformación (a, b, c y d)?
+
+palabra.capitalize()
+print(palabra.capitalize())
+
+Hola
+
 
 
 4. Explica qué hacen los métodos y da un ejemplo: (2 puntos)

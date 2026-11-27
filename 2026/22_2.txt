@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 4: error de sangría, el código no corre
+###Tarea completa entregada
 #1. Crear una lista vacía y llenarla con los números  del 1 al 50 (1,2,3,...,48,49,50). Sugerencia: usar un ciclo, no generarla directamente con [1,2,3,...,48,49,50] ni list(range(0,50)) (1 punto)
 lista=list()
 for i in range(1,51):
@@ -27,8 +27,7 @@ for x in range(1,11):
 contador=1
 while contador <=10:
     print(contador)
-        contador=contador+1 
-### Esta línea tiene sangría extra; al correr el archivo marca IndentationError y no corre nada. ¿Cómo debe quedar alineada dentro del while?
+    contador=contador+1 
 #aqui al uno se le va sumando uno hasta llegar al 10 porque se vuelve falso si es mayor de 10 
 contadors=11
 while contadors >=10:
@@ -75,11 +74,14 @@ citosinas= "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC"
 timinas= "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
 guaninas=  "GGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGGG"
 listaDeNucleótidos= ["adeninas","citosinas","timinas","guaninas"]
-fors element in listaDeNucleótidos:
-### Nota: esta parte extra no era obligatoria, pero no corre: revisa cómo se escribe la palabra del ciclo (SyntaxError). ¿Qué contiene realmente listaDeNucleótidos, letras o nombres?
-    if element is "A":
+for element in listaDeNucleótidos:
+### Nota: esta parte extra no era obligatoria; ejecútala: no imprime nada. ¿Qué contiene realmente listaDeNucleótidos, letras o nombres?
+    if element == "A":
         "A"=="A"+ "A"
         print(adeninas)
+
+
+
 
 
 

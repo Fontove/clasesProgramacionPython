@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 3: GCcontent("ATgc") no da 0.5; ej. 6: regresa en vez de imprimir y solo funciona en un rango
+###Tarea completa entregada
 #Tarea 4.
 
 #Escribir la función con el nombre dado en cada número. Debe recibir los parámetros indicados (input) y regrese el valor indicado (output).
@@ -54,7 +54,7 @@ def GCcontent (d):
     longitud_total = len(d)
     if longitud_total==0:
         return 0.0
-    for letra in d: 
+    for letra in d.upper():
         if letra== "G" or letra =="C":
             conteo_gc += 1
     porcentaje= (conteo_gc/longitud_total)
@@ -63,7 +63,6 @@ print(GCcontent("ATGC"))
 print(GCcontent (""))
 print(GCcontent("AAAA"))
 print(GCcontent("ATgc"))
-### Tu función da 0.0 para "ATgc" en lugar de 0.5; ¿qué pasa con las letras minúsculas?
 print(GCcontent("GGCC"))
 #Input: un string con una secuencia de ADN
 #Output: porcentaje de caracteres que son "G" ó "C"
@@ -77,6 +76,7 @@ print(GCcontent("GGCC"))
 #4. MiSwapCase
 def MiSwapCase (p):
     return p.swapcase()
+# Esta prueba comprueba que las minúsculas pasan a mayúsculas y viceversa.
 print(MiSwapCase("LaPtoP"))
 #Input: un string
 #Output: un string que invierta las mayúsculas y minúsculas
@@ -85,20 +85,22 @@ print(MiSwapCase("LaPtoP"))
 #5. MiCapitalize
 def MiCapitalize (word):
      return word.capitalize()
+# Esta prueba comprueba que la primera letra quede en mayúscula.
 print(MiCapitalize ("unam"))
 #Input: un string
 #Output: un string que tenga la primera letra en mayúsculas
 
 #(2 puntos)
 #6. EsPar
-def EsPArono (ent):
-    for x in range (0,100): #como le digo a python que tome en cuenta todos los enteros
-        if ent== 2*x +1:
-         return "es impar"
-        if ent== 2*x:
-         return "es par"
-### Tu función regresa el texto en vez de imprimirlo y solo sirve para números del 0 al 199 (prueba con -3 o 500); ¿qué operador de la tarea 3 te dice si un número es par sin recorrer un rango? Revisa también el nombre pedido.
-print(EsPArono(4))
-print(EsPArono(5))
+def EsPar(ent):
+    if ent % 2 == 0:
+        print("es par")
+    else:
+        print("es impar")
+# Estas pruebas comprueban números pares, impares y valores fuera de un rango pequeño.
+EsPar(4)
+EsPar(5)
+EsPar(-3)
+EsPar(500)
 #Input: Un número entero
 #Output: Imprime si el número es par o impar, no debe regresar nada

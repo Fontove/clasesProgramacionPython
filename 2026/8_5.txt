@@ -1,32 +1,55 @@
-###Problemas a corregir: ej. 1-5: el programa no corre por un carácter de más; ej. 6: falta la explicación del formato
-Tarea 5.
-Dado el archivo fasta hacer un programa con las siguientes funciones.
+###Tarea completa entregada
+Tarea 5
 
-(1 punto)
-1. Para todos los encabezados, lo imprima en el formato
-"Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">""
+Dado el archivo FASTA, hacer un programa con las siguientes funciones.
 
-¿Qué hace? identifica las líneas de el archivo cuando empiezan con el símbolo > , al encontrarla se quita ese símbolo e imprime cambiando el nombre del archivo usando la estructura que nos da.
+1. Encabezados (1 punto)
 
-(2 punto)
-2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
+Para todos los encabezados, imprimirlos en el formato:
 
-¿Qué hace? Esto lo que hace es calcular el porcentaje de bases de guanina y citosina  en cada secuencia genómica, la cantidad obtenida de bases se divide entre el numero total de caracteres de esa misma linea. 
+"Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">">"
 
-(2 puntos)
-3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
+¿Qué hace?
 
-¿Qué hace? Toma únicamente la primera linea de secuencia que aparece inmediatamente después de cada encabezado , asi mostrando su complementariedad del ADN
+Identifica las líneas del archivo que empiezan con el símbolo ">", quita ese símbolo e imprime el contenido utilizando la estructura solicitada.
 
-(2 punto)
-4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>"
+2. Contenido GC (2 puntos)
 
-¿Qué hace? Detecta  en que numero de líneas exactas aparece el codón de inicio "ATG"
+Para cada línea de secuencia genómica, imprime su contenido GC en el formato:
 
+"GC línea <número de línea>: <GC>"
 
-(1 punto)
-5. Calcule el contenido GC total del archivo y lo imprima al final en formato "GC total del archivo: <GC>
-¿Qué hace? calcula el porcentaje global de G y C considerando todo el archivo completo al finalizar la lectura.
+¿Qué hace?
+
+Calcula la proporción de bases de guanina y citosina en cada secuencia genómica. La cantidad de bases G y C se divide entre el número total de caracteres de esa misma línea.
+
+3. Secuencia complementaria (2 puntos)
+
+Para la primera secuencia de cada segmento, imprime su secuencia complementaria.
+
+¿Qué hace?
+
+Toma únicamente la primera línea de secuencia que aparece inmediatamente después de cada encabezado y muestra su complementariedad del ADN.
+
+4. Buscar codón ATG (2 puntos)
+
+Imprime el número de línea donde encuentre el codón ATG en el formato:
+
+"ATG en línea <número de línea>"
+
+¿Qué hace?
+
+Detecta en qué líneas aparece el codón de inicio ATG.
+
+5. GC total (2 puntos)
+
+Calcula el contenido GC total del archivo y lo imprime al final en el formato:
+
+"GC total del archivo: <GC>"
+
+¿Qué hace?
+
+Calcula la proporción global de G y C considerando todas las secuencias del archivo al finalizar la lectura.
 
 import os
 
@@ -60,7 +83,7 @@ def imprimir_gc_linea(num, secuencia):
 
 
 def imprimir_complementaria(secuencia):
-    # 3. Complementaria de la primera secuencia de cada segmento
+    # 3. Complementaria de la primera secuencia
     print(secuencia.upper().translate(TABLA_COMPLEMENTO))
 
 
@@ -111,8 +134,7 @@ def main():
     imprimir_gc_total(total_gc, total_bases)
 
 
-main()v
-### ej. 1-5: así como está el programa no corre (SyntaxError en esta línea), ¿qué carácter sobra después de main()?
+main()
 
 Nombre del archivo FASTA: humano.fasta
 Organismo humano, contig chr 1
@@ -130,5 +152,33 @@ GC línea 8: 0.82
 ATG en línea 8
 GC total del archivo: 0.53
 
+6. Explicación del formato de archivo PDB
 
-### ej. 6: falta; hay que explicar el formato de archivo que te tocó (nombre, extensión, para qué se usa, sus reglas y un ejemplo)
+Nombre: Protein Data Bank (PDB).
+
+Extensión: ".pdb".
+
+¿Para qué se utiliza?
+
+Se utiliza para almacenar información sobre la estructura tridimensional de moléculas biológicas, como proteínas y ácidos nucleicos. Contiene información sobre los átomos y sus coordenadas en el espacio.
+
+Reglas del formato:
+
+1. El archivo está organizado en líneas que contienen diferentes tipos de registros.
+2. En el formato PDB tradicional, cada línea tiene 80 columnas.
+3. Los primeros seis caracteres identifican el tipo de registro.
+4. El registro "HEADER" contiene información general de la estructura.
+5. El registro "ATOM" contiene información sobre los átomos de la molécula.
+6. El registro "HETATM" contiene información sobre átomos de componentes no estándar.
+7. El registro "END" indica el final del archivo.
+
+Ejemplo:
+
+HEADER    PROTEIN STRUCTURE
+ATOM      1  N   MET A   1
+ATOM      2  CA  MET A   1
+ATOM      3  C   MET A   1
+END
+
+El ejemplo muestra algunos de los registros que pueden aparecer en un archivo PDB.
+ 

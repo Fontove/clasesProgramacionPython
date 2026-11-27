@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 6: el ejemplo no sigue las reglas del formato GenBank
+###Tarea completa entregada
 
 from pathlib import Path
 
@@ -270,6 +270,6 @@ ACESIÓN ABC123
 CARACTERÍSTICAS Ubicación/Clasificatorios
  Gen 1..12
 ORIGEN
-### ej. 6: el ejemplo no sigue las reglas del formato: en un archivo GenBank real las palabras clave van en inglés (como las pusiste arriba: LOCUS, DEFINITION, ACCESSION, FEATURES, ORIGIN); ¿cómo quedaría tu ejemplo con ellas?
+### Nota: en un archivo GenBank real las palabras clave van en inglés (como las pusiste arriba: LOCUS, DEFINITION, ACCESSION, FEATURES, ORIGIN); ¿cómo quedaría tu ejemplo con ellas?
         1 atgctagctagc
 //

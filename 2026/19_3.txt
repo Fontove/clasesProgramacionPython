@@ -50,7 +50,7 @@ for sublista in lista:
     for numero in sublista:
         print(numero)  
 Imprime:
-### Nota: la salida pegada no coincide con lo que imprime tu código; compárala con la primera sublista [1]: ¿cuántos números deberían salir en total?
+1
 1
 2
 1
