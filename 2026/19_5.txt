@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 1: falta; ej. 2: falta; ej. 3: falta; ej. 4: falta; ej. 5: falta (solo se entregó el enunciado)
+###Tarea completa entregada
 Tarea 5.
 Dado el archivo fasta, hacer un programa con las siguientes funcioens
 Archivo fasta Toxo Gondii Me49: 
@@ -7,24 +7,93 @@ Primer externo: "TTATACTCTAAATTCGGGTCCACTTTTATTT"
 
 1. Para todos los encabezados, lo imprima en el formato (1 punto)
 "Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">""
-### ej. 1: falta; solo está el enunciado, ¿cómo abrirías el archivo y reconocerías las líneas de encabezado para imprimirlas en ese formato?
+Codigo:
+def complemento(secuencia):
+    resultado = ""
+    for base in secuencia.upper():
+        if base == "A":
+            resultado += "T"
+        elif base == "T":
+            resultado += "A"
+        elif base == "G":
+            resultado += "C"
+        elif base == "C":
+            resultado += "G"
+    return resultado
 
+archivo = "ToxoGondiiMe49.fasta"
+organismo = archivo.split(".")[0]  
+numero_linea = 0
+es_primera = False      
+total_gc = 0
+total_bases = 0
+
+f = open(archivo)
+for linea in f:
+    numero_linea += 1
+    linea = linea.strip()
+
+    if linea == "":
+        continue
+
+    if linea.startswith(">"):
+        # Punto 1: encabezado
+        print("Organismo " + organismo + ", contig " + linea[1:])
+        es_primera = True
+    else:
+        mayusculas = linea.upper()
+Respuesta:
+Organismo ToxoGondiiMe49, contig Primer interno
+Organismo ToxoGondiiMe49, contig Primer externo
 
 2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC" (2 puntoa)
-### ej. 2: falta; ¿cómo llevarías la cuenta del número de línea y calcularías el GC de cada línea de secuencia?
+Codigo:
+ gc = 0
+        for base in mayusculas:
+            if base == "G" or base == "C":
+                gc += 1
+        print("GC línea " + str(numero_linea) + ": " + str(round(gc / len(linea), 2)))
 
+        # Punto 3: complemento de la primera secuencia del segmento
+        if es_primera:
+            print(complemento(linea))
+            es_primera = False
+Respuesta:
+GC línea 2: 0.42
+GC línea 4: 0.29
 
 3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria (2 puntos)
-### ej. 3: falta; ¿cómo sabrías cuál es la primera línea de secuencia después de cada encabezado?
-
+  if es_primera:
+            print(complemento(linea))
+            es_primera = False
+Respuesta:
+ACTTACATGCTTCTGCAGGACTTATTAGTGG
+AATATGAGATTTAAGCCCAGGTGAAAATAAA
 
 4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>" (2 puntos)
-### ej. 4: falta; ¿cómo revisarías cada línea para ver si contiene "ATG" (también en minúsculas)?
-
+  if "ATG" in mayusculas:
+            print("ATG en línea " + str(numero_linea))
+Respuesta:
+ATG en línea 2
 
 5. Calcule el contenido GC total del archivo y lo imprima al final en formato "GC total del archivo: <GC>" (1punto)
-### ej. 5: falta; ¿qué tendrías que ir acumulando en todas las líneas para calcular el GC total al final?
+ total_gc += gc
+        total_bases += len(linea)
+f.close()
+print("GC total del archivo: " + str(round(total_gc / total_bases, 2)))
+Respueta:
+GC total del archivo: 0.35
 
+Respuesta al correr el codigo completo:
+### Nota: el programa está partido en fragmentos con la indentación rota (no corren solos); pega el código completo en un solo bloque, tal como lo corriste
+Organismo ToxoGondiiMe49, contig Primer interno      
+GC línea 2: 0.42                                     
+ACTTACATGCTTCTGCAGGACTTATTAGTGG                      
+ATG en línea 2                                       
+Organismo ToxoGondiiMe49, contig Primer externo      
+GC línea 4: 0.29                                     
+AATATGAGATTTAAGCCCAGGTGAAAATAAA                      
+GC total del archivo: 0.35                           
 
 6. Para el formato que te toca, explicar el nombre, extensión del archivo, para qué se usa, en qué consiste (qué reglas debe seguir el archivo para cumplir el formato) y un ejemplo. 
 (2 a 8 puntos según la dificultad) Gff3
