@@ -1,0 +1,185 @@
+###Problemas a corregir: tarea idéntica a la de otro compañero
+### Esta tarea es idéntica (salvo los ejemplos) a la de otro compañero; la tarea debe ser tu propio trabajo, entrégala de nuevo hecha por ti.
+Tarea 5.
+
+Dado el archivo fasta, hacer un programa con las siguientes funcioens
+
+(1 punto)
+1. Para todos los encabezados, lo imprima en el formato
+"Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">""
+
+def complemento(secuencia):
+    resultado = ""
+    for base in secuencia.upper():
+        if base == "A":
+            resultado += "T"
+        elif base == "T":
+            resultado += "A"
+        elif base == "G":
+            resultado += "C"
+        elif base == "C":
+            resultado += "G"
+    return resultado
+
+archivo = "ToxoGondiiMe49.fasta"
+organismo = archivo.split(".")[0]  
+numero_linea = 0
+es_primera = False      
+total_gc = 0
+total_bases = 0
+
+f = open(archivo)
+for linea in f:
+    numero_linea += 1
+    linea = linea.strip()
+
+    if linea == "":
+        continue
+
+    if linea.startswith(">"):
+        # Punto 1: encabezado
+        print("Organismo " + organismo + ", contig " + linea[1:])
+        es_primera = True
+    else:
+        mayusculas = linea.upper()
+
+(2 punto)
+2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
+
+ gc = 0
+### Nota: los fragmentos de los ej. 1-4 tienen la indentación rota y no corren solos; deja sólo el programa completo que sí corre (el del ej. 5)
+        
+        for base in mayusculas:
+            if base == "G" or base == "C":
+                gc += 1
+        print("GC línea " + str(numero_linea) + ": " + str(round(gc / len(linea), 2)))
+
+        # Punto 3: complemento de la primera secuencia del segmento
+        if es_primera:
+            print(complemento(linea))
+            es_primera = False
+
+(2 puntos)
+3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
+
+print(complemento(linea))
+            es_primera = False
+
+ACTTACATGCTTCTGCAGGACTTATTAGTGG
+AATATGAGATTTAAGCCCAGGTGAAAATAAA
+
+(2 punto)
+4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>"
+
+ if "ATG" in mayusculas:
+            print("ATG en línea " + str(numero_linea))
+
+ATG en línea 2
+
+(1 punto)
+5. Calcule el contenido GC total del archivo y lo imprima al final en formato "GC total del archivo: <GC>"
+
+import os
+
+nombre_fasta = "gene.fna"
+organismo = os.path.splitext(nombre_fasta)[0]
+
+
+def contenido_gc(secuencia):
+    if len(secuencia) == 0:
+        return 0
+    gc = secuencia.count("G") + secuencia.count("C")
+    return gc / len(secuencia)
+
+
+def complemento(secuencia):
+    tabla = str.maketrans("ACGT", "TGCA")
+    return secuencia.translate(tabla)
+
+
+archivo = open(nombre_fasta, "r")
+
+total_bases = 0
+total_gc = 0
+primera_de_segmento = True
+numero_linea = 0
+
+for linea in archivo:
+    numero_linea += 1
+    linea = linea.strip()
+
+    # Saltar líneas vacías
+    if linea == "":
+        continue
+
+    # Encabezados
+    if linea.startswith(">"):
+        print(f"Organismo {organismo}, contig {linea[1:]}")
+        primera_de_segmento = True
+        continue
+
+    secuencia = linea.upper()
+
+    print(f"GC línea {numero_linea}: {contenido_gc(secuencia):.2f}")
+    total_bases += len(secuencia)
+    total_gc += secuencia.count("G") + secuencia.count("C")
+
+    if primera_de_segmento:
+        print(f"Secuencia complementaria: {complemento(secuencia)}")
+        primera_de_segmento = False
+
+    if "ATG" in secuencia:
+        print(f"ATG en línea {numero_linea}")
+
+archivo.close()
+
+if total_bases > 0:
+    print(f"GC total del archivo: {total_gc / total_bases:.2f}")
+
+
+ejemplo:
+fasta se usa para representar secuencias genómicas
+puede contener las secuencias de muchos organismos, cada una separada con un encabezado que comienza con ">"
+después del encabezado puede haber cualquier número de líneas con secuencias que pueden ser de nucleótidos o de aminoácidos
+
+Ejemplo:
+Archivo fasta: "humano.fasta"
+>chr 1
+AAAAATGTTTT
+AAAAAAAAAAA
+>chr 2
+GGGGGGGGGGG
+ATGCCCCCCCC
+AAAAAACCCCC
+atgCCCCCCCC
+
+nos debe de imprimir:
+Organismo humano, contig chr1
+GC línea 2: .09
+TTTTTACAAAA
+ATG en línea 2
+GC línea 3: 0
+Organismo humano, contig chr2
+GC línea 5: 1
+CCCCCCCCCCC
+GC línea 6: .81
+ATG en línea 6
+GC línea 7: .45
+GC línea 8: .81
+ATG en línea 8
+GC total del archivo: .53
+
+(2 a 8 puntos según la dificultad)
+6. Para el formato que te toca, explicar el nombre, extensión del archivo, para qué se usa, en qué consiste (qué reglas debe seguir el archivo para cumplir el formato) y un ejemplo. 
+
+(2) fna
+(2) faa
+(3) genbank
+(4) fastq
+(4) gff3
+(6) Multiple Alignment Format
+(6) Newick
+(6) ClustalW
+(6) sam
+(8) json
+(8) xml

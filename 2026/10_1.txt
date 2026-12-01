@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 3c: el código no corre por la sangría; ej. 3c: no se llega a "hOlA" partiendo de "HoLa"
+###Tarea completa entregada
 Tarea1
 
 1. Cómo podemos concatenar un número a un string? (.5 punto)
@@ -29,11 +29,13 @@ g = True * 0 (int)
 a. cambiar algunas letras por números
 
 palabra='hola'
-palabra_convertir=palabra.replace("o","3")
+palabra_convertir=palabra.replace("a","4")
+palabra_convertir=palabra_convertir.capitalize()
 print(palabra_convertir)
 
-h3la
-### Nota: el enunciado pide llegar a "Ho14" y tu resultado es "h3la"; ¿qué letras tendrías que cambiar (y cuál poner en mayúscula) para obtenerlo?
+
+Hol4
+### Nota: casi: el enunciado pide llegar a "Ho14" y tu resultado es "Hol4"; ¿qué otra letra tendrías que cambiar por un número?
 
 b. remover espacios
 sin_espacios_totales='  hola'
@@ -44,15 +46,19 @@ palabra = "  hola"
 en "hola"
 
 c. cambiar mayúsculas y minúsculas
- palabra.upper()
-### ej. 3c: así como está no corre (IndentationError: unexpected indent); revisa el espacio al inicio de esta línea
+palabra.upper()
 palabra.lower()
 print(palabra.upper())
 print(palabra.lower())
 
 HOLA
 hola
-### ej. 3c: el enunciado pide partir de "HoLa" y obtener "hOlA"; ejecuta tu código: ¿alguna de tus salidas da eso? ¿Qué método invierte cada letra?
+
+palabra='HoLa'
+palabra.swapcase()
+print(palabra.swapcase())
+
+hOlA
 
 d. poner la primera en mayúscula
 

@@ -1,0 +1,167 @@
+###Tarea completa entregada
+complemento
+
+Tarea 4.
+
+Escribir funciones que reciban los parámetros indicados (input) y regrese el valor indicado (output).
+Probar la función con los ejemplos mostrados y la función assert
+
+(1.5 puntos)
+1. isdigit
+Input: un string
+Output: Booleano indicando si el string se compone de puros números
+assert( isdigit("1234") == True )
+assert( isdigit("abcd") == False )
+assert( isdigit("123a") == False )
+assert( isdigit("12a4") == False )
+
+def isdigit(s):
+    if s == "":
+        return False
+    for c in s:
+        if c < "0" or c > "9":
+            return False
+    return True
+### Nota: los assert están antes de definir isdigit; ¿qué pasa si los ejecutas en ese orden? Ponlos después de la función.
+
+
+swapcase
+
+def swapcase(s):
+    resultado = ""
+    for c in s:
+        if "a" <= c <= "z":
+            resultado += chr(ord(c) - 32)  
+        elif "A" <= c <= "Z":
+            resultado += chr(ord(c) + 32)   
+        else:
+            resultado += c
+    return resultado
+
+
+capitalize
+
+def capitalize(s):
+    resultado = ""
+    for i in range(len(s)):
+        c = s[i]
+        if i == 0 and "a" <= c <= "z":
+            c = chr(ord(c) - 32)          
+        elif i > 0 and "A" <= c <= "Z":
+            c = chr(ord(c) + 32)           
+        resultado += c
+    return resultado
+
+
+es par
+
+def es_par(n):
+    return n % 2 == 0
+
+
+(1.5 puntos)
+2. count
+Input: dos strings, el segundo es sólo un caracter
+Output: un entero con el número de veces que aparece el segundo string en el primer string
+
+def count(s, c):
+    if c == "":
+        return 0
+    total = 0
+    for letra in s:
+        if letra == c:
+            total += 1
+    return total
+
+assert( count("hola mundo","o") == 2 )
+assert( count("hola mundo","h") == 1 )
+assert( count("hola mundo"," ") == 1 )
+assert( count("hola mundo","r") == 0 )
+assert( count("hola mundo","!") == 0 )
+assert( count("hola mundo","") == 0 )
+assert( count("","A") == 0 )
+
+(1.5 puntos)
+3. replace
+Input: tres strings, el segundo y tercero sólo son un caracter
+Output: un string, que sea igual al primero pero reemplazando las ocurrencias del segundo por el tercero
+
+def replace(s, viejo, nuevo):
+    if viejo == "":
+        return s
+    resultado = ""
+    for c in s:
+        if c == viejo:
+            resultado += nuevo
+        else:
+            resultado += c
+    return resultado
+
+assert( replace("hola","h","H") == "Hola" )
+assert( replace("hola","o","O") == "hOla" )
+assert( replace("hola","","H") == "hola" )
+assert( replace("hola","h","") == "ola" )
+assert( replace("holah","h","") == "ola" )
+
+(1.5 puntos)
+4. modulo
+Input: tres números a, b
+Output: el resultado de "a módulo b"
+
+def modulo(a, b):
+    return a - b * (a // b)
+
+
+assert( modulo(2,2) == 0 )
+assert( modulo(2,3) == 2 )
+assert( modulo(2,1) == 0 )
+assert( modulo(-2,2) == 0 )
+assert( modulo(7,3) == 1 )
+
+(1.5 puntos)
+5. complemento
+Input: una string de una secuencia genómica
+Output: un string con la secuencia complementaria
+
+def complemento(seq):
+    resultado = ""
+    for base in seq:
+        if base == "A":
+            resultado += "T"
+        elif base == "T":
+            resultado += "A"
+        elif base == "G":
+            resultado += "C"
+        elif base == "C":
+            resultado += "G"
+    return resultado
+
+
+assert( complemento("A") == "T" )
+assert( complemento("T") == "A" )
+assert( complemento("G") == "C" )
+assert( complemento("C") == "G" )
+assert( complemento("AAAA") == "TTTT" )
+assert( complemento("ATGC") == "TACG" )
+assert( complemento("") == "" )
+
+(2.5 puntos)
+6. GCcontent
+Input: un string con una secuencia de ADN
+Output: porcentaje de caracteres que son "G" ó "C"
+
+def GCcontent(seq):
+    if len(seq) == 0:
+        return 0
+    gc = 0
+    for base in seq:
+        if base == "G" or base == "g" or base == "C" or base == "c":
+            gc += 1
+    return gc / len(seq)
+
+
+assert( GCcontent("ATGC") == .5 )
+assert( GCcontent("") == 0 )
+assert( GCcontent("AAAA") == 0 )
+assert( GCcontent("ATgc") == .5 )
+assert( GCcontent("GGCC") == 1 )

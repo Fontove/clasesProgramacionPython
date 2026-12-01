@@ -1,0 +1,146 @@
+###Problemas a corregir: tarea idéntica a la de otro compañero
+### Esta tarea es idéntica (salvo los ejemplos) a la de otro compañero; la tarea debe ser tu propio trabajo, entrégala de nuevo hecha por ti.
+Para los problemas 1-3 hay que probar la función con los ejemplos mostrados, para los 4-6 hay que hacer sus propios casos de prueba y explicar un poco para qué hacen la prueba (ver ejemplo en el problema 1). Está permitido usar código que hemos hecho en clase y los métodos de strings, pero tienen que hacer su propia función con el nombre que se pide.
+
+(1.5 puntos)
+1. MiEsDigito
+
+Input: un string
+Output: Booleano indicando si el string se compone de puros números
+MiEsDigito("1234") == True # probamos si funciona con puros números
+MiEsDigito("abcd") == False # probamos si funciona con puras letras
+MiEsDigito("123a") == False # probamos si hay números y letras
+MiEsDigito("12a4") == False # probamos que la letra esté a la mitad de los números
+
+def MiEsCodigo(texto):
+### Nota: el enunciado pide que la función se llame MiEsDigito; ¿con qué nombre la llamarías para cumplirlo?
+    for caracter in texto:
+        if caracter < "0" or caracter > "9":
+            return False
+    return True
+
+print(MiEsCodigo("1234"))
+print(MiEsCodigo("abcd"))
+print(MiEsCodigo("123a"))
+print(MiEsCodigo("12a4"))
+ 
+True
+False
+False
+False
+
+(1.5 puntos)
+2. MiConteo
+Input: dos strings, el segundo es sólo un caracter
+Output: un entero con el número de veces que aparece el segundo string en el primer string
+
+MiConteo("hola mundo","o") == 2
+MiConteo("hola mundo","h") == 1
+MiConteo("hola mundo"," ") == 1
+MiConteo("hola mundo","r") == 0
+MiConteo("hola mundo","!") == 0
+MiConteo("hola mundo","") == 0
+MiConteo("","A") == 0
+
+def MiConteo(texto, caracter):
+    contador = 0
+    for letra in texto:
+        if letra == caracter:
+            contador = contador + 1
+    return contador
+2
+1
+1
+0
+0
+0
+0
+
+(2 puntos)
+3. GCcontent
+Input: un string con una secuencia de ADN
+Output: porcentaje de caracteres que son "G" ó "C"
+
+GCcontent("ATGC") == .5
+GCcontent("") == 0
+GCcontent("AAAA") == 0
+GCcontent("ATgc") == .5
+GCcontent("GGCC") == 1
+
+def GCcontent(secuencia):
+    if len(secuencia) == 0:
+        return 0
+    secuencia = secuencia.upper()
+    contador = 0
+    for base in secuencia:
+        if base == "G" or base == "C":
+            contador = contador + 1
+    return contador / len(secuencia)
+
+0
+0.5
+0
+0.0
+0.5
+1.0
+### Nota: la salida pegada no coincide con lo que da tu función (hay un valor de más al inicio); ¿cuántos resultados esperas para los 5 ejemplos?
+
+(2 puntos)
+4. MiSwapCase
+Input: un string
+Output: un string que invierta las mayúsculas y minúsculas
+
+def MiSwapCase(texto):
+    resultado = ""
+    for letra in texto:
+        if letra.isupper():                       
+            resultado = resultado + letra.lower()
+        elif letra.islower():                     
+            resultado = resultado + letra.upper()
+        else:                                     
+            resultado = resultado + letra
+    return resultado
+
+hOLA CRACK
+abcd
+ABCD
+hOLA 1234!
+aYY MI gATITO
+
+(1 punto)
+5. MiCapitalize
+
+Input: un string
+Output: un string que tenga la primera letra en mayúsculas
+
+def MiCapitalize(texto):
+    if len(texto) == 0:                 
+        return texto
+    return texto[0].upper() + texto[1:]
+
+print(MiCapitalize("holaaa papuss"))  
+print(MiCapitalize("hola"))       
+print(MiCapitalize("en brujado"))
+
+Holaaa papuss
+Hola
+En brujado
+
+(2 puntos)
+6. EsPar
+Input: Un número entero
+Output: Imprime si el número es par o impar, no debe regresar nada
+
+def EsPar(numero):
+    if numero % 2 == 0:
+        print("Es par")
+    else:
+        print("Es impar")
+
+EsPar(8)    
+EsPar(3)   
+EsPar(1)    
+
+Es par
+Es impar
+Es impar
