@@ -1,0 +1,70 @@
+###Tarea completa entregada
+1. Como podemos conectar un numero a un String?
+	nombre = "edad: "
+	edad = 18
+	resultado = nombre + str(edad)
+	print(resultado)
+
+2. De qué tipo son las variables justifica la respuesta (1.5 puntos)
+ a = "1"  (tipo str. esta entre comillas, por el cual es una cadena de texto)
+ b = 1.0  (tipo float. tiene punto decimal)
+ c = 1.5 + True  (tipo float. true vale 1, entonces 1.5 + 1 = 2.5, que es flotante)
+ d = 1.5 + 2.5  (tipo float. la suma de dos numeros decimales produce un flotante)
+ e = 1 + True  (tipo int. true vale 1, entonces 1 + 1 = 2)
+ f = False + True  (tipo int. False = 0 y True = 1, por lo tanto 0 + 1 = 1)
+ g = True * 0  (tipo int. True = 1, entonces 1 * 0 = 0
+
+3. Manipulando la variable palabra (concatenando y con los métodos de strings), convertirla (2 puntos)
+a. cambiar algunas letras por números
+	palabra = "hola" 
+	palabra = palabra.replace("o","0").replace("a","4")
+### Nota: el enunciado pide llegar a "Ho14" y tu resultado es "h0l4"; ¿qué letras tendrías que cambiar (y cuál poner en mayúscula) para obtenerlo?
+	print(palabra)
+b. remover espacios
+	palabra = "hola"
+	palabra = palabra.strip()
+### Nota: tu palabra ya no tiene espacios ("hola"); prueba con "  hola" como en el enunciado: ¿qué hace strip() en ese caso?
+	print(palabra)
+ c. cambiar mayúsculas y minúsculas
+	palabra = "HoLa"
+	palabra = palabra.swapcase()
+	print(palabra)
+d. poner la primera en mayúscula
+	palabra = "hola"
+	palabra = palabra.capitalize()
+	print(palabra)
+
+4. Explica qué hacen los métodos y da un ejemplo: (2 puntos)
+### Nota: tus ejemplos están bien, pero falta explicar qué hace cada método; ¿qué devuelve cada ejemplo y por qué?
+a. count()
+	texto = "banana"
+	print(texto.count("a"))
+b. find()
+	texto = "python"
+	print(texto.find("t"))
+c. isdigit()
+	texto = "12345"
+	print(texto.isdigit())
+d. replace()
+	texto = "hola mundo"
+	print(texto.replace("mundo", "Python"))
+
+5. Qué problema tiene declarar estas variables? (1.5 puntos)
+	 oración larga = 'hola mundo'
+	 palabra = 'hola' 'mundo'
+Correcciones
+	oracion_larga = "hola mundo"
+	palabra = 'hola' 'mundo'
+### Nota: muestras cómo corregir las declaraciones, pero falta explicar qué problema tiene cada una; ¿por qué falla oración larga y qué valor guarda palabra?
+
+6. Investigar "fstring": qué son, cómo se usan y un ejemplo. (2.5 puntos)
+los f-string o formatted strings son una forma de insertar variables y expresiones dentro de una cadena de texto de manera sensilla. Se utilizan colocnado la letra
+f antes de las comillas y escribiendo las variables entre llaves {}
+f"texto {variable}"
+
+un ejemplo seria
+nombre = "juan"
+edad = 18
+mensaje = f"me llamo {nombre} y tengo {edad} años."
+print(mensaje)
+donde el resultado seria " me llamo juan y tengo 18 años."

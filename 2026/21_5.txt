@@ -1,5 +1,5 @@
-###Problemas a corregir: tarea idéntica a la de otro compañero
-### Esta tarea es idéntica (salvo los ejemplos) a la de otro compañero; la tarea debe ser tu propio trabajo, entrégala de nuevo hecha por ti.
+###Problemas a corregir: ej. 4-5: idénticos a la tarea de otros compañeros; ej. 1: el nombre del organismo lleva la extensión; ej. 2: el número de línea no es el del archivo; ej. 3: no imprime sólo la primera secuencia de cada segmento
+### Los ej. 4 y 5 siguen siendo idénticos (salvo los ejemplos) a la tarea de otros compañeros; la tarea debe ser tu propio trabajo, entrégala de nuevo hecha por ti.
 Tarea 5.
 
 Dado el archivo fasta, hacer un programa con las siguientes funcioens
@@ -8,71 +8,72 @@ Dado el archivo fasta, hacer un programa con las siguientes funcioens
 1. Para todos los encabezados, lo imprima en el formato
 "Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">""
 
-def complemento(secuencia):
-    resultado = ""
-    for base in secuencia.upper():
-        if base == "A":
-            resultado += "T"
-        elif base == "T":
-            resultado += "A"
-        elif base == "G":
-            resultado += "C"
-        elif base == "C":
-            resultado += "G"
-    return resultado
+def imprimir_encabezados(nombre_fasta):
+    with open(nombre_fasta, "r", encoding="utf-8") as archivo:
+        for linea in archivo:
+            if linea.startswith(">"):
+                encabezado = linea[1:].strip()
+                print(f"Organismo {nombre_fasta}, contig {encabezado}")
+### ej. 1: imprime "Organismo 16sVarios.fasta"; el ejemplo pide "Organismo humano" para humano.fasta, ¿qué parte del nombre sobra?
 
-archivo = "ToxoGondiiMe49.fasta"
-organismo = archivo.split(".")[0]  
-numero_linea = 0
-es_primera = False      
-total_gc = 0
-total_bases = 0
 
-f = open(archivo)
-for linea in f:
-    numero_linea += 1
-    linea = linea.strip()
-
-    if linea == "":
-        continue
-
-    if linea.startswith(">"):
-        # Punto 1: encabezado
-        print("Organismo " + organismo + ", contig " + linea[1:])
-        es_primera = True
-    else:
-        mayusculas = linea.upper()
+imprimir_encabezados("16sVarios.fasta")
 
 (2 punto)
 2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
 
- gc = 0
-### Nota: los fragmentos de los ej. 1-4 tienen la indentación rota y no corren solos; deja sólo el programa completo que sí corre (el del ej. 5)
-        
-        for base in mayusculas:
-            if base == "G" or base == "C":
-                gc += 1
-        print("GC línea " + str(numero_linea) + ": " + str(round(gc / len(linea), 2)))
+def imprimir_gc_por_linea(nombre_fasta):
+    numero_linea = 0
 
-        # Punto 3: complemento de la primera secuencia del segmento
-        if es_primera:
-            print(complemento(linea))
-            es_primera = False
+    with open(nombre_fasta, "r", encoding="utf-8") as archivo:
+        for linea in archivo:
+            linea = linea.strip()
+
+            if not linea or linea.startswith(">"):
+                continue
+
+            numero_linea += 1
+### ej. 2: sólo cuentas las líneas de secuencia, así sale "GC línea 1" donde el ejemplo da "GC línea 2"; ¿qué líneas debe contar el número de línea?
+            secuencia = linea.upper()
+            gc = (secuencia.count("G") + secuencia.count("C")) / len(secuencia) * 100
+
+            print(f"GC línea {numero_linea}: {gc:.2f}%")
+### Nota: el GC sale como porcentaje (9.09%) y el ejemplo lo da como fracción (.09); ¿qué cambiarías para que coincida?
+
+
+imprimir_gc_por_linea("16sVarios.fasta")
 
 (2 puntos)
 3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
 
-print(complemento(linea))
-            es_primera = False
+def complementarias(archivo):
+    tabla = str.maketrans("ACGT", "TGCA")
+    secuencia = ""
 
-ACTTACATGCTTCTGCAGGACTTATTAGTGG
-AATATGAGATTTAAGCCCAGGTGAAAATAAA
+    with open(archivo) as fasta:
+        for linea in fasta:
+            linea = linea.strip()
+
+            if linea.startswith(">"):
+                if secuencia:
+                    print(secuencia.translate(tabla))
+                secuencia = ""
+            else:
+                secuencia += linea
+### ej. 3: juntas todas las líneas del segmento y complementas todo; en el ejemplo sólo sale la primera línea (TTTTTACAAAA), ¿cómo sabes cuál es la primera línea después de un ">"?
+
+        if secuencia:
+            print(secuencia.translate(tabla))
+
+
+complementarias("16sVarios.fasta")
 
 (2 punto)
 4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>"
 
  if "ATG" in mayusculas:
             print("ATG en línea " + str(numero_linea))
+### Nota: el fragmento del ej. 4 tiene la indentación rota y no corre solo (mayusculas y numero_linea no existen aquí); deja sólo el programa completo que sí corre.
 
 ATG en línea 2
 

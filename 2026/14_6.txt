@@ -1,51 +1,42 @@
-###Problemas a corregir: ej. 1: la segunda función no corre (errores de sintaxis y nombre distinto al llamarla); ej. 3: código genético incompleto
+###Problemas a corregir: ej. 3: código genético incompleto
 Tarea 6.
 
 (3 puntos)
 1. Construye una lista que funcione como un conjunto (set). Esto es, construye una función a la que le pasas una lista y un elemento que agregar pero sólo lo agregue si no existe dentro de la lista, también hay que hacer una función que agregue valores (si la llave no existe hay que agregarla y si ya existe hay que sobre-escribir su valor).
 
 def AgregarSiNoExiste(lista,elemento):
-    if elemento not in lista:
-        lista.append(elemento)
-    else:
-        print(f"El elemto '{elemento}' ya existe, no se agrego")
-    return lista
-
-mi_lista = [1, 2, 3]
-AgregarSiNoExiste(mi_lista, 4)
-print(mi_lista)
-
-AgregarSiNoExiste(mi_lista, 2)
-print(mi_lista)
-
-SALIDA = 
-1, 2, 3, 4
-### Nota: la salida pegada no coincide con lo que imprime tu código (print de una lista muestra corchetes, falta el segundo print y el mensaje dice "elemto"); vuelve a correrlo y pega la salida real
+...     if elemento not in lista:
+...         lista.append(elemento)
+...     else:
+...         print(f"El elemento '{elemento}' ya existe, no se agrego")
+...     return lista
+... 
+... mi_lista = [1, 2, 3]
+... AgregarSiNoExiste(mi_lista, 4)
+... print(mi_lista)
+... 
+[1, 2, 3, 4]
+>>> AgregarSiNoExiste(mi_lista, 2)
 El elemento '2' ya existe, no se agrego
+[1, 2, 3, 4]
 
-def AgregaOSobrescribe(llaves, valores, nueva_llave, nuevo_valor):
-    if nueva_llave in llaves:
-       posicion = 
-### ej. 1: esta función no corre: hay líneas partidas (posicion = / valores[posicion] =), comillas y corchetes sin cerrar en llaves y valores, y la llamas AgregarOSobrescribir aunque se define como AgregaOSobrescribe; ¿cómo queda cada instrucción en una sola línea?
-llaves.index(nueva_llave)
-        valores[posicion] =
-nuevo_valor
-    else:
-        llaves.append(nueva_llave)
-        valores.append(nuevo_valor)
 
-llaves = ["uno, "dos"]
-valores = [1, 2}
-AgregarOSobrescribir(llaves, valores, "tres", 3)
-AgregarOSobrescribir(llaves, valores, "dos", 2)
-print(llaves)
-print(valores)
-
-SALIDA =
-
+>>> def AgregaOSobrescribe(llaves, valores, nueva_llave, nuevo_valor):
+...     if nueva_llave in llaves:
+...         posicion = llaves.index(nueva_llave)
+...         valores[posicion] = nuevo_valor
+...     else:
+...         llaves.append(nueva_llave)
+...         valores.append(nuevo_valor)
+...         
+>>> llaves = ["uno", "dos"]
+>>> valores = [1, 2]
+>>> AgregaOSobrescribe(llaves, valores, "tres", 3)
+>>> AgregaOSobrescribe(llaves, valores, "dos", 2)
+>>> print(llaves)
 ['uno', 'dos', 'tres']
+>>> print(valores)
 [1, 2, 3]
-
 
 
 (4 puntos)
@@ -77,22 +68,37 @@ Esa llave no existe en el diccionario.
 
 def traducir_proteinas(secuencia):
 ...     codigo_genetico = {"AUG": "metionina", "UUU": "Fenilalanina", "UUC": "F\
-enilalanina", "UAA": "*", "UAG": "*", "UGA": "*"}
-### ej. 3: el diccionario del código genético está incompleto (solo tiene 6 codones), ¿qué saldría al traducir una secuencia con GCU o CCC?
+enilalanina", "UUA": "Leucina", "UAA": "*", "UAG": "*", "UGA": "*", "UUG": "Leucina", "UCU": "Serina", "UCU": "Serina", "UCA": "Serina", "UCG": "Serina", "UAU": "Tirosina", "UAC": "Tirosina", "UGU": "Cisteina", "UGC": "Cisteina", "UGG": "Triptofano", "CUU": "leucina", "CUC": "leucina", "CUA": "leucina", "CUG": "leucina", "CCU": "prolina", "CCC": "prolina", 
+"CCA": "prolina", "CAU": "histidina", "CAA": "glutamina", "CAG": "glutamina", "CGU": "arginina", "CGC": "arginina", "CGA": "arginina", "CGG": "arginina", "AUU": "isoleucina", "AUC": "isoleucina", "AUA": "isoleucina", "ACU": "treonina", "ACC": "treonina", "ACA": "treonina", "ACG": "treonina", 
+"AAU": "asparagina", "AAC": "asparagina", "AAA": "lisina", "AAG": "lisina", "AGU": "serina", "AGC": "serina", "AGA": "arginina", "AGG": "arginina", "GUU": "valina", "GUC": "valina", "GUA": "valina", "GUG": "valina", "GCU": "alanine", "GCC": "alanine", "GCA": "alanine", "GCG": "alanine", 
+"GAU": "acido aspartico", "GAU": "acido aspartico", "GAA": "acido glutamico", "GAG": "acido glutamico", "GGU": "glicina", "GGC": "glicina", "GGA": "glicina", "GGG": "glicina"}
+### ej. 3: el diccionario del código genético sigue incompleto (faltan 4 codones; UCU y GAU aparecen repetidos), ¿qué saldría al traducir una secuencia con GAC o CCG?
 ...     proteina = ""
 ...     if len(secuencia) % 3 != 0:
-...         print("Advertencia: La secuencia no es multiplo de 3. Ignoran las l\
-etras restantes.")
+...         print("la secuencia no es multiplo de 3. se ignoran letras restantes.")
 ...     for i in range(0, len(secuencia), 3):
 ...         codon = secuencia[i:i+3]
+...         if len(codon) < 3:
+...             break
 ...         if codon in codigo_genetico:
-...                     proteina += codigo_genetico[codon] + "-"
-...                     if codigo_genetico[codon] == "*":
-...                         break
+...             if codigo_genetico[codon] == "":
+### Nota: ningún valor de tu diccionario es "", así que este break nunca se ejecuta; ¿querías detener la traducción en un codón de paro ("*")?
+...                 break
+...             proteina += codigo_genetico[codon] + "-"
 ...         else:
-...             proteina += "desconocido-"
+...             proteina += "desconocido"
 ...     return proteina.strip("-")
 ...     
->>> mi_secuencia = "AUGUUUUAA"
+>>> mi_secuencia = "AUGGAUGUGAAUAUAGUUGCAAGUAUCCGUCCCCUUCUCUGCAUUGGGCCAUGCUAAGGCGUG"
 >>> print(traducir_proteinas(mi_secuencia))
-metionina-Fenilalanina-*
+metionina-acido aspartico-valina-asparagina-isoleucina-valina-alanine-serina-isoleucina-arginina-prolina-leucina-leucina-Cisteina-isoleucina-glicina-prolina-Cisteina-*-glicina-valina
+
+
+
+
+
+
+
+
+
+
