@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 2: números de línea incorrectos; ej. 3: el código no corre solo; ej. 4: números de línea incorrectos y no detecta el atg en minúsculas; ej. 5: no calcula ni imprime el GC total
+###Problemas a corregir: ej. 2: no recorre las líneas del archivo
 Tarea 5.
 
 Dado el archivo fasta, hacer un programa con las siguientes funciones
@@ -30,97 +30,106 @@ with open(archivo, "r") as fasta:
 
 
 2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
+numero = 0
 
-# Ignorar los encabezados y las líneas vacías
-if not linea.startswith(">") and linea.strip() != "":
-
-    # Aumentar el número de línea
+for linea in archivo:
+### ej. 2: aquí archivo es el texto "vitiligo_homosapiens.fasta" (el nombre), no el archivo abierto, así que el for recorre letra por letra del nombre (GC línea 1..26: 0.00); ¿qué te falta para leer las líneas del fasta?
     numero = numero + 1
 
-    # Contar las letras G y C
-    G = linea.upper().count("G")
-    C = linea.upper().count("C")
+    if not linea.startswith(">") and linea.strip() != "":
+        G = linea.upper().count("G")
+        C = linea.upper().count("C")
 
-    # Calcular el porcentaje de GC
-    GC = (G + C) / len(linea.strip()) * 100
+        GC = (G + C) / len(linea.strip())
 
-    # Imprimir el resultado
-    print("GC línea", numero, ":", GC, "%")
-### ej. 2: numero solo avanza en las líneas de secuencia, pero el ejemplo numera todas las líneas del archivo (GC línea 2, 3, 5…), ¿dónde tendrías que sumar 1 al contador?
-### Nota: el ejemplo da el GC como fracción (.09, .53) y aquí sale en porcentaje, ¿qué cambiarías para que coincida?
-
-
-    print("GC línea", numero, ":", GC, "%")
-### Nota: este print está repetido, así que cada línea de GC se imprime dos veces
+        print(f"GC línea {numero}: {GC:.2f}")
 
 
 3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
 
-# Si encuentra un encabezado, comienza un nuevo segmento
-if linea.startswith(">"):
-### ej. 3: este fragmento no corre solo (linea no existe: falta abrir el archivo y el for que lo recorre, y dar valor inicial a primera); ¿dónde debería ir este código?
-    primera = True
+archivo = open("secuencia.fasta", "r")
 
-# Si es una secuencia y es la primera del segmento
-elif linea.strip() != "" and primera:
+primera = False
 
-    # Guardar la secuencia
-    secuencia = linea.strip()
+for linea in archivo:
 
-    # Crear una secuencia complementaria vacía
-    complementaria = ""
+    if linea.startswith(">"):
+        primera = True
 
-    # Revisar cada letra de la secuencia
-    for letra in secuencia:
+    elif linea.strip() != "" and primera:
 
-        # Cambiar cada letra por su complementaria
-        if letra == "A":
-            complementaria = complementaria + "T"
+        secuencia = linea.strip().upper()
+        complementaria = ""
 
-        elif letra == "T":
-            complementaria = complementaria + "A"
+        for letra in secuencia:
 
-        elif letra == "C":
-            complementaria = complementaria + "G"
+            if letra == "A":
+                complementaria += "T"
 
-        elif letra == "G":
-            complementaria = complementaria + "C"
+            elif letra == "T":
+                complementaria += "A"
 
-    # Imprimir la secuencia complementaria
-    print("Secuencia complementaria:", complementaria)
+            elif letra == "C":
+                complementaria += "G"
 
-    # Indicar que ya encontramos la primera secuencia
-    primera = False
+            elif letra == "G":
+                complementaria += "C"
 
+            else:
+                complementaria += letra
+
+        print("Secuencia complementaria:", complementaria)
+
+        primera = False
+
+archivo.close()
 
 4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>"
 
-# Ignorar los encabezados y las líneas vacías
-if not linea.startswith(">") and linea.strip() != "":
+archivo = open("secuencia.fasta", "r")
 
-    # Contar las líneas de secuencia
+numero = 0
+
+for linea in archivo:
+
     numero = numero + 1
 
-    # Buscar el codón ATG
-    if "ATG" in linea:
-### ej. 4: con el ejemplo imprime "ATG en línea 1" y "4" en vez de 2 y 6, y no encuentra el atg en minúsculas de la línea 8; ¿qué líneas cuentas y cómo compararías sin importar mayúsculas?
+    if not linea.startswith(">") and linea.strip() != "":
 
-        # Imprimir el número de línea donde se encontró ATG
-        print("ATG en línea", numero)
+        if "ATG" in linea.upper():
 
+            print("ATG en línea", numero)
+
+archivo.close()
 
 5. Calcule el contenido GC total del archivo y lo imprima al final en formato "GC total del archivo: <GC>"
 
-# Ignorar los encabezados y las líneas vacías
-if not linea.startswith(">") and linea.strip() != "":
+archivo = open("secuencia.fasta", "r")
 
-    # Contar las letras G y C
-    G = G + linea.upper().count("G")
-    C = C + linea.upper().count("C")
+G = 0
+C = 0
+total = 0
 
-    # Contar el total de nucleótidos
-    total = total + len(linea.strip())
-### ej. 5: falta calcular el GC total con esos contadores e imprimirlo al final en el formato "GC total del archivo: <GC>"
+for linea in archivo:
+
+    # Ignorar encabezados y líneas vacías
+    if not linea.startswith(">") and linea.strip() != "":
+
+        # Contar las letras G y C
+        G = G + linea.upper().count("G")
+        C = C + linea.upper().count("C")
+
+        # Contar el total de nucleótidos
+        total = total + len(linea.strip())
+
+# Calcular el GC total
+if total > 0:
+    GC = (G + C) / total
+    print(f"GC total del archivo: {GC:.2f}")
+else:
+    print("El archivo no contiene secuencias")
+
+archivo.close()
 
 6. Para el formato que te toca, explicar el nombre, extensión del archivo, para qué se usa, en qué consiste (qué reglas debe seguir el archivo para cumplir el formato) y un ejemplo. 
 https://youtu.be/7366Ghwbmug?si=pcDFdjep2ZcwRjBV

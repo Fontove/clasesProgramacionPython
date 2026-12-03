@@ -1,0 +1,39 @@
+###Problemas a corregir: ej. 1: error de sangría, el código no corre; ej. 2: error de sangría, el código no corre
+1. Crear una lista vacia y llenarla con los numeros del 1 al 50 (1,2,3,...,48,49,50). sugerencia: usar ciclo, no generarla con [1,2,3,...,48,49,50] ni list(range(0,50)) (1 punto)
+  numeros = []
+    for i in range(1, 51):
+### La sangría no es consistente (el for queda más adentro que numeros = []), así marca IndentationError; ¿qué nivel debe tener el for respecto a la lista?
+      numeros.append(i)
+    print(numeros)
+
+2. Crear una lista vacía y llenarla con los números múltiplos de 5 del 2 al 50 (5,10,15,...,40,45,50). Nota: hay que usar un ciclo, no se vale generarla directamente con [5,10,15,...,40,45,50] ni list(range(0,50,5)) (3 puntos)
+  multiplos = []
+    for i   in range(5, 51, 5):
+### La sangría no es consistente (el for queda más adentro que multiplos = []), así marca IndentationError; ¿qué nivel debe tener el for respecto a la lista?
+      multiplos.append(i)
+  print(multiplos)
+
+3. Hacer un programa que imprima (4 puntos)
+*
+**
+***
+****
+*****
+******
+*******
+********
+*********
+**********
+    for i in range(1, 10):
+### Nota: revisa el límite de tu range; el enunciado pide 10 renglones, ¿cuántos imprime el tuyo?
+      print("*" * i)
+
+4. Investigar cómo se usa un ciclo while y hacer un programa que imprima los números del 1 al 10. (2 puntos)
+Un ciclo while repite de código mientras una condición sea verdadera
+  while condicion:
+      # codigo
+
+numero = 1
+while numero <= 10:
+  print(numero)
+  numero += 1
