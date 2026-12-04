@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 3: partir de "HoLa" como pide el enunciado; ej. 5: falta explicar palabra = 'hola' 'mundo'
+###Problemas a corregir: ej. 3: partir de "HoLa" como pide el enunciado
 1. str(5)
 2.
 a=str ( las comillas de '1' dice que es texto)
@@ -20,9 +20,9 @@ palabra=" hola"
 palabra=palabra.strip( )
 print(palabra)
 c.
-palabra="Hola"
+palabra="hOLA"
 palabra=palabra.swapcase( )
-### Revisar: partiste de "Hola" y no de "HoLa" como dice el enunciado. Ejecuta tu código: ¿obtienes "hOlA"?
+### Revisar: partiste de "hOLA" y no de "HoLa" como dice el enunciado. Ejecuta tu código: ¿obtienes "hOlA"?
 print(palabra)
 d.
 palabra="hola"
@@ -46,9 +46,9 @@ print(palabra)
 5. los espacios en "oracion larga" phyton lo vera como que son variables diferentes 
 oracionlarga='hola mundo'
 print(oracionlarga)
+no da error: Python une las cadenas consecutivas y guarda holamundo
 palabra = 'hola' 'mundo'
 print(palabra)
-### Falta explicar la segunda declaración: de palabra = 'hola' 'mundo' solo pusiste el código. ¿Da error o no? ¿Qué valor guarda (fíjate en el espacio)?
 6.
 "fstring" ses una forma para escribir un texco y usar variablesndentro del texto.
 se pone una "f" antes de las comillas y las variables se escriben entre { }

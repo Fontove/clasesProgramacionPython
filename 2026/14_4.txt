@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 1: el código no corre (nombre de la función distinto al llamarla)
+###Tarea completa entregada
 complemento
 
 Tarea 4.
@@ -15,8 +15,7 @@ MiEsDigito("abcd") == False # probamos si funciona con puras letras
 MiEsDigito("123a") == False # probamos si hay números y letras
 MiEsDigito("12a4") == False # probamos que la letra esté a la mitad de los números
 
-def MiEsdigito(texto):
-### ej. 1: la función se define como MiEsdigito pero la llamas MiEsDigito; Python distingue mayúsculas, así que marca NameError y no corre; ¿cómo deben coincidir los dos nombres?
+def MiEsDigito(texto):
     return texto.isdigit()
 
 print(MiEsDigito("1234"))

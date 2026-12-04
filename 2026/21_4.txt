@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 6: error de escritura en la definición, el código no corre
+###Tarea completa entregada
 Para los problemas 1-3 hay que probar la función con los ejemplos mostrados, para los 4-6 hay que hacer sus propios casos de prueba y explicar un poco para qué hacen la prueba (ver ejemplo en el problema 1). Está permitido usar código que hemos hecho en clase y los métodos de strings, pero tienen que hacer su propia función con el nombre que se pide.
 
 (1.5 puntos)
@@ -166,8 +166,7 @@ Jajjajjja
 Input: Un número entero
 Output: Imprime si el número es par o impar, no debe regresar nada
 
-ddef EsPar(n):
-### ej. 6: hay un error de escritura en la línea de la definición y marca SyntaxError, así no corre; ¿con qué palabra empieza siempre una función?
+def EsPar(n):
     if n % 2 == 0:
         print("par")
     else:

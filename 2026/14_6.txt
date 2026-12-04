@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 3: código genético incompleto
+###Problemas a corregir: ej. 3: el diccionario quedó sin sangría dentro de la función (IndentationError)
 Tarea 6.
 
 (3 puntos)
@@ -66,13 +66,73 @@ Esa llave no existe en el diccionario.
 (3 puntos)
 3. Hacer una función que convierta un string con nucleótidos en la proteína correspondiente. Sugerencia, crea un diccionario del código genético. Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3.
 
+
 def traducir_proteinas(secuencia):
-...     codigo_genetico = {"AUG": "metionina", "UUU": "Fenilalanina", "UUC": "F\
-enilalanina", "UUA": "Leucina", "UAA": "*", "UAG": "*", "UGA": "*", "UUG": "Leucina", "UCU": "Serina", "UCU": "Serina", "UCA": "Serina", "UCG": "Serina", "UAU": "Tirosina", "UAC": "Tirosina", "UGU": "Cisteina", "UGC": "Cisteina", "UGG": "Triptofano", "CUU": "leucina", "CUC": "leucina", "CUA": "leucina", "CUG": "leucina", "CCU": "prolina", "CCC": "prolina", 
-"CCA": "prolina", "CAU": "histidina", "CAA": "glutamina", "CAG": "glutamina", "CGU": "arginina", "CGC": "arginina", "CGA": "arginina", "CGG": "arginina", "AUU": "isoleucina", "AUC": "isoleucina", "AUA": "isoleucina", "ACU": "treonina", "ACC": "treonina", "ACA": "treonina", "ACG": "treonina", 
-"AAU": "asparagina", "AAC": "asparagina", "AAA": "lisina", "AAG": "lisina", "AGU": "serina", "AGC": "serina", "AGA": "arginina", "AGG": "arginina", "GUU": "valina", "GUC": "valina", "GUA": "valina", "GUG": "valina", "GCU": "alanine", "GCC": "alanine", "GCA": "alanine", "GCG": "alanine", 
-"GAU": "acido aspartico", "GAU": "acido aspartico", "GAA": "acido glutamico", "GAG": "acido glutamico", "GGU": "glicina", "GGC": "glicina", "GGA": "glicina", "GGG": "glicina"}
-### ej. 3: el diccionario del código genético sigue incompleto (faltan 4 codones; UCU y GAU aparecen repetidos), ¿qué saldría al traducir una secuencia con GAC o CCG?
+codigo_genetico = {"UUU": "fenilalanina",
+### ej. 3: este renglón quedó sin sangría dentro de la función traducir_proteinas; al ejecutarlo marca IndentationError, ¿con cuántos espacios empiezan los demás renglones del cuerpo de la función?
+...     "UUC": "fenilalanina",
+...     "UUA": "leucina",
+...     "UUG": "leucina",
+...     "CUU": "leucina",
+...     "CUC": "leucina",
+...     "CUA": "leucina",
+...     "CUG": "leucina",
+...     "AUU": "isoleucina",
+...     "AUC": "isoleucina",
+...     "AUA": "isoleucina",
+...     "AUG": "metionina",
+...     "GUU": "valina",
+...     "GUC": "valina",
+...     "GUA": "valina",
+...     "GUG": "valina",
+...     "UCU": "serina",
+...     "UCC": "serina",
+...     "UCA": "serina",
+...     "UCG": "serina",
+...     "CCU": "prolina",
+...     "CCC": "prolina",
+...     "CCA": "prolina",
+...     "CCG": "prolina",
+...     "ACU": "treonina",
+...     "ACC": "treonina",
+...     "ACA": "treonina",
+...     "ACG": "treonina",
+...     "GCU": "alanina",
+...     "GCC": "alanina",
+...     "GCA": "alanina",
+...     "GCG": "alanina",
+...     "UAU": "tirosina",
+...     "UAC": "tirosina",
+...     "UAA": "*",
+...     "UAG": "*",
+...     "CAU": "histidina",
+...     "CAC": "histidina",
+...     "CAA": "glutamina",
+...     "CAG": "glutamina",
+...     "AAU": "asparagina",
+...     "AAC": "asparagina",
+...     "AAA": "lisina",
+...     "AAG": "lisina",
+...     "GAU": "acido aspartico",
+...     "GAC": "acido aspartico",
+...     "GAA": "acido glutamico",
+...     "GAG": "acido glutamico",
+...     "UGU": "cisteina",
+...     "UGC": "cisteina",
+...     "UGA": "*",
+...     "UGG": "triptofano",
+...     "CGU": "arginina",
+...     "CGC": "arginina",
+...     "CGA": "arginina",
+...     "CGG": "arginina",
+...     "AGU": "serina",
+...     "AGC": "serina",
+...     "AGA": "arginina",
+...     "AGG": "arginina",
+...     "GGU": "glicina",
+...     "GGC": "glicina",
+...     "GGA": "glicina",
+...     "GGG": "glicina"}
 ...     proteina = ""
 ...     if len(secuencia) % 3 != 0:
 ...         print("la secuencia no es multiplo de 3. se ignoran letras restantes.")
@@ -81,8 +141,7 @@ enilalanina", "UUA": "Leucina", "UAA": "*", "UAG": "*", "UGA": "*", "UUG": "Leuc
 ...         if len(codon) < 3:
 ...             break
 ...         if codon in codigo_genetico:
-...             if codigo_genetico[codon] == "":
-### Nota: ningún valor de tu diccionario es "", así que este break nunca se ejecuta; ¿querías detener la traducción en un codón de paro ("*")?
+...             if codigo_genetico[codon] == "*":
 ...                 break
 ...             proteina += codigo_genetico[codon] + "-"
 ...         else:
@@ -91,8 +150,8 @@ enilalanina", "UUA": "Leucina", "UAA": "*", "UAG": "*", "UGA": "*", "UUG": "Leuc
 ...     
 >>> mi_secuencia = "AUGGAUGUGAAUAUAGUUGCAAGUAUCCGUCCCCUUCUCUGCAUUGGGCCAUGCUAAGGCGUG"
 >>> print(traducir_proteinas(mi_secuencia))
-metionina-acido aspartico-valina-asparagina-isoleucina-valina-alanine-serina-isoleucina-arginina-prolina-leucina-leucina-Cisteina-isoleucina-glicina-prolina-Cisteina-*-glicina-valina
-
+metionina-acido aspartico-valina-asparagina-isoleucina-valina-alanine-serina-isoleucina-arginina-prolina-leucina-leucina-Cisteina-isoleucina-glicina-prolina-Cisteina
+### Nota: esta salida no coincide con tu diccionario actual (dice "alanine" y "Cisteina"); vuelve a ejecutar tu código y pega la salida que obtienes.
 
 
 

@@ -1,5 +1,4 @@
-###Problemas a corregir: ej. 4-5: idénticos a la tarea de otros compañeros; ej. 1: el nombre del organismo lleva la extensión; ej. 2: el número de línea no es el del archivo; ej. 3: no imprime sólo la primera secuencia de cada segmento
-### Los ej. 4 y 5 siguen siendo idénticos (salvo los ejemplos) a la tarea de otros compañeros; la tarea debe ser tu propio trabajo, entrégala de nuevo hecha por ti.
+###Tarea completa entregada
 Tarea 5.
 
 Dado el archivo fasta, hacer un programa con las siguientes funcioens
@@ -8,37 +7,49 @@ Dado el archivo fasta, hacer un programa con las siguientes funcioens
 1. Para todos los encabezados, lo imprima en el formato
 "Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">""
 
+import os
+
 def imprimir_encabezados(nombre_fasta):
+    organismo = os.path.splitext(os.path.basename(nombre_fasta))[0]
+
     with open(nombre_fasta, "r", encoding="utf-8") as archivo:
         for linea in archivo:
             if linea.startswith(">"):
                 encabezado = linea[1:].strip()
-                print(f"Organismo {nombre_fasta}, contig {encabezado}")
-### ej. 1: imprime "Organismo 16sVarios.fasta"; el ejemplo pide "Organismo humano" para humano.fasta, ¿qué parte del nombre sobra?
+                print(f"Organismo {organismo}, contig {encabezado}")
+
+
+def imprimir_gc_por_linea(nombre_fasta):
+    with open(nombre_fasta, "r", encoding="utf-8") as archivo:
+        for numero_linea, linea in enumerate(archivo, start=1):
+            secuencia = linea.strip()
+
+            if not secuencia or secuencia.startswith(">"):
+                continue
+
+            secuencia = secuencia.upper()
+            gc = (secuencia.count("G") + secuencia.count("C")) / len(secuencia)
+            print(f"GC línea {numero_linea}: {gc:.2f}")
 
 
 imprimir_encabezados("16sVarios.fasta")
+imprimir_gc_por_linea("16sVarios.fasta")
 
 (2 punto)
 2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
 
 def imprimir_gc_por_linea(nombre_fasta):
-    numero_linea = 0
-
     with open(nombre_fasta, "r", encoding="utf-8") as archivo:
-        for linea in archivo:
-            linea = linea.strip()
+        for numero_linea, linea in enumerate(archivo, start=1):
+            secuencia = linea.strip()
 
-            if not linea or linea.startswith(">"):
+            if not secuencia or secuencia.startswith(">"):
                 continue
 
-            numero_linea += 1
-### ej. 2: sólo cuentas las líneas de secuencia, así sale "GC línea 1" donde el ejemplo da "GC línea 2"; ¿qué líneas debe contar el número de línea?
-            secuencia = linea.upper()
-            gc = (secuencia.count("G") + secuencia.count("C")) / len(secuencia) * 100
+            secuencia = secuencia.upper()
+            gc = (secuencia.count("G") + secuencia.count("C")) / len(secuencia)
 
-            print(f"GC línea {numero_linea}: {gc:.2f}%")
-### Nota: el GC sale como porcentaje (9.09%) y el ejemplo lo da como fracción (.09); ¿qué cambiarías para que coincida?
+            print(f"GC línea {numero_linea}: {gc:.2f}")
 
 
 imprimir_gc_por_linea("16sVarios.fasta")
@@ -48,22 +59,21 @@ imprimir_gc_por_linea("16sVarios.fasta")
 
 def complementarias(archivo):
     tabla = str.maketrans("ACGT", "TGCA")
-    secuencia = ""
+    falta_primera_secuencia = False
 
-    with open(archivo) as fasta:
+    with open(archivo, "r", encoding="utf-8") as fasta:
         for linea in fasta:
             linea = linea.strip()
 
-            if linea.startswith(">"):
-                if secuencia:
-                    print(secuencia.translate(tabla))
-                secuencia = ""
-            else:
-                secuencia += linea
-### ej. 3: juntas todas las líneas del segmento y complementas todo; en el ejemplo sólo sale la primera línea (TTTTTACAAAA), ¿cómo sabes cuál es la primera línea después de un ">"?
+            if not linea:
+                continue
 
-        if secuencia:
-            print(secuencia.translate(tabla))
+            if linea.startswith(">"):
+                falta_primera_secuencia = True
+            elif falta_primera_secuencia:
+                secuencia = linea.upper()
+                print(secuencia.translate(tabla))
+                falta_primera_secuencia = False
 
 
 complementarias("16sVarios.fasta")
@@ -71,72 +81,46 @@ complementarias("16sVarios.fasta")
 (2 punto)
 4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>"
 
- if "ATG" in mayusculas:
-            print("ATG en línea " + str(numero_linea))
-### Nota: el fragmento del ej. 4 tiene la indentación rota y no corre solo (mayusculas y numero_linea no existen aquí); deja sólo el programa completo que sí corre.
+def imprimir_lineas_atg(nombre_fasta):
+    with open(nombre_fasta, "r", encoding="utf-8") as archivo:
+        for numero_linea, linea in enumerate(archivo, start=1):
+            secuencia = linea.strip().upper()
 
-ATG en línea 2
+            if secuencia and not secuencia.startswith(">") and "ATG" in secuencia:
+                print(f"ATG en línea {numero_linea}")
+
+
+imprimir_lineas_atg("16sVarios.fasta")
 
 (1 punto)
 5. Calcule el contenido GC total del archivo y lo imprima al final en formato "GC total del archivo: <GC>"
 
 import os
 
-nombre_fasta = "gene.fna"
-organismo = os.path.splitext(nombre_fasta)[0]
-
-
-def contenido_gc(secuencia):
-    if len(secuencia) == 0:
-        return 0
-    gc = secuencia.count("G") + secuencia.count("C")
-    return gc / len(secuencia)
-
-
-def complemento(secuencia):
-    tabla = str.maketrans("ACGT", "TGCA")
-    return secuencia.translate(tabla)
-
-
-archivo = open(nombre_fasta, "r")
+nombre_fasta = "16sVarios.fasta"
+organismo = os.path.splitext(os.path.basename(nombre_fasta))[0]
 
 total_bases = 0
 total_gc = 0
-primera_de_segmento = True
-numero_linea = 0
 
-for linea in archivo:
-    numero_linea += 1
-    linea = linea.strip()
+with open(nombre_fasta, "r", encoding="utf-8") as archivo:
+    for linea in archivo:
+        linea = linea.strip()
 
-    # Saltar líneas vacías
-    if linea == "":
-        continue
+        # Ignora encabezados y líneas vacías
+        if not linea or linea.startswith(">"):
+            continue
 
-    # Encabezados
-    if linea.startswith(">"):
-        print(f"Organismo {organismo}, contig {linea[1:]}")
-        primera_de_segmento = True
-        continue
-
-    secuencia = linea.upper()
-
-    print(f"GC línea {numero_linea}: {contenido_gc(secuencia):.2f}")
-    total_bases += len(secuencia)
-    total_gc += secuencia.count("G") + secuencia.count("C")
-
-    if primera_de_segmento:
-        print(f"Secuencia complementaria: {complemento(secuencia)}")
-        primera_de_segmento = False
-
-    if "ATG" in secuencia:
-        print(f"ATG en línea {numero_linea}")
-
-archivo.close()
+        secuencia = linea.upper()
+        total_bases += len(secuencia)
+        total_gc += secuencia.count("G") + secuencia.count("C")
 
 if total_bases > 0:
-    print(f"GC total del archivo: {total_gc / total_bases:.2f}")
+    gc_total = total_gc / total_bases
+else:
+    gc_total = 0
 
+print(f"GC total del archivo: {gc_total:.2f}")
 
 ejemplo:
 fasta se usa para representar secuencias genómicas
