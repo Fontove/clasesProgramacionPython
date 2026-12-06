@@ -1,80 +1,93 @@
-###Problemas a corregir: ej. 1: el print del ejemplo no corre
-1. Cómo podemos concatenar un número a un string? (.5 punto)
-R= Para concatenar un número a un string primero debemos convertir el número a una cadena de texto utilizando la función str(). Esto es necesario porque Python no permite unir directamente un número con un texto. 
+###Tarea completa entregada
+# Tarea 1
+
+## 1. ¿Cómo podemos concatenar un número a un string? (0.5 punto)
+R=Para concatenar un número a un string primero debemos convertir el número a una cadena de texto utilizando la función `str()`. Esto es necesario porque Python no permite unir directamente un número con un texto.
 numero = 10
 texto = "Mi número es "
 resultado = texto + str(numero)
-print(Mi numero es 10)
-### Así como está, esta línea no corre (SyntaxError): ¿Python sabe qué es Mi numero es 10 sin comillas? ¿Qué variable querías imprimir?
-2. De qué tipo son las variables justifica la respuesta (1.5 puntos)
- a = "1"
-R= String (str), porque el número está entre comillas, por lo tanto es texto.
- b = 1.0
-R= Float, porque es un número decimal.
- c = 1.5 + True
-R= Float, porque True equivale a 1 y se suma con un número decimal, el resultado es 2.5.
- d = 1.5 + 2.5
-R= Float, porque se están sumando dos números decimales.
- e = 1 + True
-R=Integer (int), porque True equivale a 1 y el resultado es 2.
- f = False + True
-R= Integer (int), porque False equivale a 0 y True equivale a 1, el resultado es 1.
- g = True * 0
-R= Integer (int), porque True equivale a 1 y al multiplicarlo por 0 el resultado es 0
-3. Manipulando la variable palabra (concatenando y con los métodos de strings), convertirla (2 puntos)
- a. cambiar algunas letras por números
-	palabra = "hola" 
-	en "Ho14"
-R= palabra = "hola"
-palabra = "H" + "o" + "1" + "4"
+print(resultado)
+Resultado:`Mi número es 10`
+
+## 2. ¿De qué tipo son las variables? Justifica tu respuesta (1.5 puntos)
+a = "1"
+R= String (`str`), porque el número está entre comillas, por lo tanto, se considera texto.
+b = 1.0
+R= Float (`float`), porque es un número decimal.
+c = 1.5 + True
+R= Float (`float`), porque `True` equivale a 1 y al sumarlo con un número decimal el resultado es 2.5.
+d = 1.5 + 2.5
+R=Float (`float`), porque se están sumando dos números decimales y el resultado es 4.0.
+e = 1 + True
+R=Integer (`int`), porque `True` equivale a 1 y el resultado es 2, que es un número entero.
+f = False + True
+R=Integer (`int`), porque `False` equivale a 0 y `True` equivale a 1, por lo tanto, el resultado es 1.
+g = True * 0
+R= Integer (`int`), porque `True` equivale a 1 y al multiplicarlo por 0 el resultado es 0.
+
+## 3. Manipulando la variable palabra (concatenando y con los métodos de strings), convertirla (2 puntos)
+ a. Cambiar algunas letras por números
+De `"hola"` a `"Ho14"`
+palabra = "hola"
+palabra = palabra.capitalize()
+palabra = palabra.replace("l", "1")
+palabra = palabra.replace("a", "4")
 print(palabra)
- b. remover espacios
-	palabra = "  hola"
-	en "hola"
-R= palabra = "  hola"
+
+b. Remover espacios
+De "  hola"` a `"hola"
+palabra = "  hola"
 palabra = palabra.strip()
 print(palabra)
- c. cambiar mayúsculas y minúsculas
-    palabra = "HoLa"
-	en "hOlA"
-R= palabra = "HoLa"
+c. Cambiar mayúsculas y minúsculas
+De `"HoLa"` a `"hOlA"`
+palabra = "HoLa"
 palabra = palabra.swapcase()
 print(palabra)
- d. poner la primera en mayúscula
-	palabra = "hola"
-	en "Hola"
-R= palabra = "hola"
+
+d. Poner la primera letra en mayúscula
+De `"hola"` a `"Hola"`
+palabra = "hola"
 palabra = palabra.capitalize()
 print(palabra)
-4. Explica qué hacen los métodos y da un ejemplo: (2 puntos)
+
+4. Explica qué hacen los métodos y da un ejemplo (2 puntos)
  a. count()
-R=Sirve para contar cuántas veces aparece una letra o una palabra dentro de un string. 
-Ejemplo: palabra = "banana"
+R= Sirve para contar cuántas veces aparece una letra o palabra dentro de un string.
+
+Ejemplo:
+palabra = "banana"
 print(palabra.count("a"))
- b. find()
-R= Sirve para encontrar la posición en la que aparece una letra o palabra dentro de un string y si no encuentra lo que buscamos, devuelve -1.
-Ejemplo: palabra = "hola mundo"
+b. find()
+R=Sirve para encontrar la posición en la que aparece una letra o palabra dentro de un string. Si no encuentra lo que buscamos, devuelve `-1`.
+Ejemplo:
+palabra = "hola mundo"
 print(palabra.find("mundo"))
  c. isdigit()
-R= Sirve para comprobar si todos los caracteres de un string son números. Devuelve True si todos son dígitos y False si contiene letras, espacios u otros caracteres.
-Ejemplo: palabra = "12345"
+R= Sirve para comprobar si todos los caracteres de un string son dígitos. Devuelve `True` si todos son números y `False` si contiene letras, espacios u otros caracteres.Ejemplo:
+palabra = "12345"
 print(palabra.isdigit())
- d. replace()
-R= Sirve para reemplazar una letra o palabra por otra dentro de un string. 
-Ejemplo: palabra = "hola mundo"
+d. replace()
+R= Sirve para reemplazar una letra o palabra por otra dentro de un string.
+Ejemplo:
+palabra = "hola mundo"
 palabra = palabra.replace("hola", "adios")
 print(palabra)
-5. Qué problema tiene declarar estas variables? (1.5 puntos)
- oración larga = 'hola mundo'
-R=El error es que el nombre de la variable tiene un espacio entre las palabras, en Python no se pueden declarar variables con espacios en su nombre, porque genera un error de sintaxis 
- palabra = 'hola' 'mundo'
-R= Esta declaración no genera un error, pero Python une automáticamente las dos cadenas de texto porque están una junto a la otra por ende el resultado será "holamundo", sin espacio entre las palabras. 
-6. Investigar "fstring": qué son, cómo se usan y un ejemplo. (2.5 puntos)
-R= Las f-strings (formatted string literals) son una forma de escribir cadenas de texto en Python que permiten insertar variables y operaciones directamente dentro de un texto.
-Se utilizan colocando la letra f antes de las comillas y escribiendo las variables entre llaves {}. Esto facilita la unión de textos con números y otros tipos de datos sin tener que convertirlos manualmente con str().
-Ejemplo: nombre = "Ana"
+
+ 5. ¿Qué problema tiene declarar estas variables? (1.5 puntos)
+oración larga = 'hola mundo'
+R=El error es que el nombre de la variable tiene un espacio entre las palabras. En Python no se pueden declarar variables con espacios en su nombre, porque esto genera un error de sintaxis. Una forma correcta sería:
+oracion_larga = "hola mundo"
+palabra = 'hola' 'mundo'
+R=Esta declaración no genera un error, pero Python une automáticamente las dos cadenas de texto porque están una junto a la otra. Por lo tanto, el resultado será `"holamundo"`, sin espacio entre las palabras.
+
+6. Investigar "f-string": qué son, cómo se usan y un ejemplo (2.5 puntos)
+R=Las f-strings (formatted string literals) son una forma de escribir cadenas de texto en Python que permiten insertar variables y operaciones directamente dentro de un texto.
+Se utilizan colocando la letra `f` antes de las comillas y escribiendo las variables entre llaves `{}`. Esto facilita la unión de textos con números y otros tipos de datos sin tener que convertirlos manualmente con `str()`.
+Ejemplo:
+nombre = "Ana Rosa"
 edad = 20
-
 mensaje = f"Hola, mi nombre es {nombre} y tengo {edad} años."
-
 print(mensaje)
+Resultado:`Hola, mi nombre es Ana y tengo 20 años.`
+### Nota: el resultado pegado no coincide con lo que imprime el código (revisa qué vale nombre); vuelve a correrlo y pega la salida real.

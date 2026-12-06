@@ -1,6 +1,4 @@
-###Problemas a corregir: ej. 2: falla el assert con el caracter vacío; ej. 3: falla el assert con el caracter vacío
-complemento
-
+###Tarea completa entregada
 Tarea 4.
 
 Escribir funciones que reciban los parámetros indicados (input) y regrese el valor indicado (output).
@@ -64,14 +62,9 @@ assert(es_par(7) == False)
 2. count
 Input: dos strings, el segundo es sólo un caracter
 Output: un entero con el número de veces que aparece el segundo string en el primer string
-assert( count("hola mundo","o") == 2 )
-assert( count("hola mundo","h") == 1 )
-assert( count("hola mundo"," ") == 1 )
-assert( count("hola mundo","r") == 0 )
-assert( count("hola mundo","!") == 0 )
-assert( count("hola mundo","") == 0 )
-assert( count("","A") == 0 )
-R=  def count(palabra, letra):
+def count(palabra, letra):
+    if letra == "":
+        return 0
     return palabra.count(letra)
 
 assert(count("hola mundo","o") == 2)
@@ -80,24 +73,19 @@ assert(count("hola mundo"," ") == 1)
 assert(count("hola mundo","r") == 0)
 assert(count("hola mundo","!") == 0)
 assert(count("hola mundo","") == 0)
-### ej. 2: este assert falla (AssertionError); ¿cuántas veces cuenta Python el string vacío "" dentro de "hola mundo"? ¿cómo harías que regrese 0?
 assert(count("","A") == 0)
 (1.5 puntos)
 3. replace
 Input: tres strings, el segundo y tercero sólo son un caracter
 Output: un string, que sea igual al primero pero reemplazando las ocurrencias del segundo por el tercero
-assert( replace("hola","h","H") == "Hola" )
-assert( replace("hola","o","O") == "hOla" )
-assert( replace("hola","","H") == "hola" )
-assert( replace("hola","h","") == "ola" )
-assert( replace("holah","h","") == "ola" )
-R= def replace(palabra, letra1, letra2):
+def replace(palabra, letra1, letra2):
+    if letra1 == "":
+        return palabra
     return palabra.replace(letra1, letra2)
 
 assert(replace("hola","h","H") == "Hola")
 assert(replace("hola","o","O") == "hOla")
 assert(replace("hola","","H") == "hola")
-### ej. 3: este assert falla (AssertionError); ¿qué regresa replace cuando el caracter a buscar es ""? pruébalo con un print
 assert(replace("hola","h","") == "ola")
 assert(replace("holah","h","") == "ola")
 (1.5 puntos)
