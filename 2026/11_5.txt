@@ -1,79 +1,64 @@
-###Problemas a corregir: tarea idéntica a la de otro compañero
-### Esta tarea es idéntica (salvo los comentarios) a la de otro compañero; la tarea debe ser tu propio trabajo, entrégala de nuevo hecha por ti.
-import os
+###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (format con ".2f" y lstrip("0"), guardar las últimas 2 letras con [-2:] para buscar ATG entre líneas, input); explícame con tus palabras qué hace cada una y por qué la usaste.
+# Tarea 5: analizar las secuencias de un archivo FASTA.
 
-# Nombre del archivo FASTA
 archivo_fasta = input("Nombre del archivo FASTA: ")
-# Obtener nombre del organismo
-nombre_organismo = os.path.basename(archivo_fasta).split(".")[0]
 
-complemento = {
-    "A": "T",
-    "T": "A",
-    "G": "C",
-    "C": "G"
-}
+partes_ruta = archivo_fasta.split("/")
+nombre_archivo = partes_ruta[len(partes_ruta) - 1]
+partes_nombre = nombre_archivo.split(".")
+nombre_organismo = partes_nombre[0]
 
-total_gc = 0
-total_bases = 0
-numero_linea = 0
-primera_secuencia = False
+pares_bases = {"A": "T", "T": "A", "G": "C", "C": "G"}
+gc_archivo = 0
+bases_archivo = 0
+linea_numero = 0
+encabezado_actual = ""
+inicio_contig = True
+ultimas_bases = ""
 
-# Abrir archivo FASTA
-with open(archivo_fasta, "r") as archivo:
-    for linea in archivo:
-        numero_linea += 1
-        linea = linea.strip()
+archivo = open(archivo_fasta, "r")
 
-        if linea == "":
-            continue
+for linea in archivo:
+    linea_numero = linea_numero + 1
+    texto = linea.strip()
 
-        # 1. Identificar encabezados
-        if linea.startswith(">"):
-            encabezado = linea[1:].replace(" ", "")
-
-            print("Organismo " + nombre_organismo +
-                  ", contig " + encabezado)
-
-            primera_secuencia = True
-            secuencia_anterior = ""
-
+    if texto != "":
+        if texto[0] == ">":
+            encabezado_actual = texto[1:]
+            print("Organismo " + nombre_organismo + ", contig " + encabezado_actual)
+            inicio_contig = True
+            ultimas_bases = ""
         else:
-            secuencia = linea.upper()
+            secuencia = texto.upper()
 
-            # 2. Calcular contenido GC por línea
-            cantidad_gc = secuencia.count("G") + secuencia.count("C")
-            gc_linea = cantidad_gc / len(secuencia)
+            # Calculo el porcentaje GC de esta linea y acumulo los datos del archivo.
+            gc_linea = secuencia.count("G") + secuencia.count("C")
+            print("GC línea " + str(linea_numero) + ": " + format(gc_linea / len(secuencia), ".2f").lstrip("0"))
+            gc_archivo = gc_archivo + gc_linea
+            bases_archivo = bases_archivo + len(secuencia)
 
-            print("GC línea " + str(numero_linea) + ": " +
-                  format(gc_linea, ".2f").lstrip("0"))
-
-            total_gc += cantidad_gc
-            total_bases += len(secuencia)
-
-            # 3. Obtener secuencia complementaria
-            if primera_secuencia:
+            # Imprimo la complementaria de la primera linea de secuencia de cada contig.
+            if inicio_contig:
                 complementaria = ""
-
                 for base in secuencia:
-                    complementaria += complemento.get(base, base)
-
+                    if base in pares_bases:
+                        complementaria = complementaria + pares_bases[base]
+                    else:
+                        complementaria = complementaria + base
                 print("Complementaria: " + complementaria)
-                primera_secuencia = False
+                inicio_contig = False
 
-            # 4. Buscar codón ATG
-            secuencia_completa = secuencia_anterior + secuencia
+            # Las dos bases guardadas permiten encontrar ATG entre dos lineas consecutivas.
+            secuencia_para_buscar = ultimas_bases + secuencia
+            if secuencia_para_buscar.find("ATG") != -1:
+                print("ATG en línea " + str(linea_numero))
+            ultimas_bases = secuencia[-2:]
 
-            if "ATG" in secuencia_completa:
-                print("ATG en línea " + str(numero_linea))
+archivo.close()
 
-            secuencia_anterior = secuencia[-2:]
-
-# 5. Calcular GC total del archivo
-if total_bases > 0:
-    gc_total = total_gc / total_bases
-
-    print("GC total del archivo: " +
-          format(gc_total, ".2f").lstrip("0"))
+if bases_archivo > 0:
+    gc_total = gc_archivo / bases_archivo
+    print("GC total del archivo: " + format(gc_total, ".2f").lstrip("0"))
 else:
     print("El archivo no contiene secuencias.")
