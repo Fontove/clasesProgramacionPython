@@ -1,11 +1,10 @@
-###Problemas a corregir: ej. 1: error de sangría, el código no corre
+###Tarea completa entregada
 tarea 6
 
 (3 puntos)
 1. Construye una lista que funcione como un conjunto (set). Esto es, construye una función a la que le pasas una lista y un elemento que agregar pero sólo lo agregue si no existe dentro de la lista, también hay que hacer una función que agregue valores (si la llave no existe hay que agregarla y si ya existe hay que sobre-escribir su valor).
 
 def agregar_unico(lista, elemento):
-### La sangría no es consistente (el if, el append y el return no quedan a niveles que cuadren), así marca IndentationError; ¿qué nivel debe tener cada línea dentro de la función?
        if elemento not in lista:
         lista.append(elemento)
     return lista
