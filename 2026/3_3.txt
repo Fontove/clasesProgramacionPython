@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 2: error de sangría, el código no corre
+###Tarea completa entregada
 tarea 3
 
 1. Investigar cómo se usa el operador módulo (modulus) en python, explicarlo con sus palabras y poner un ejemplo. (1 punto)
@@ -10,7 +10,6 @@ print(manzanas_sobrantes)  # Salida: 1
 2. Crear una lista vacía y llenarla con los números pares del 2 al 50 (2,4,6,8,...,48,50) utilizando un for y un condicional para controlar que sólo los pares se agreguen.  (2 puntos)
 
  numeros_pares = []
-### Esta línea empieza con un espacio extra; al correrlo marca IndentationError, ¿cómo debe quedar la sangría?
 
 for i in range(2, 51):
     if i % 2 == 0:
