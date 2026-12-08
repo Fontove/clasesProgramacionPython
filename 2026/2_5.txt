@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 5: el código no corre (variables sin definir)
+###Tarea completa entregada
 Tarea 5.
 
 Dado el archivo fasta, hacer un programa con las siguientes funcioens
@@ -150,53 +150,28 @@ GC línea 8: .81
 ATG en línea 8
 GC total del archivo: .53
 
+
+def formatear_gc(valor):
+    if valor == 0:
+        return "0"
+    if valor == 1:
+        return "1"
+    truncado = int(valor * 100) / 100
+    return f"{truncado:.2f}".lstrip("0")
+
+total_gc = 0
+total_bases = 0
+
+with open("Aspergillus.fasta", "r", encoding="utf-8") as archivo:
+    for linea in archivo:
+        linea = linea.strip()
+        if linea and not linea.startswith(">"):
+            sec_upper = linea.upper()
+            total_gc += sec_upper.count("G") + sec_upper.count("C")
+            total_bases += len(sec_upper)
+
 gc_total = total_gc / total_bases if total_bases > 0 else 0
 print(f"GC total del archivo: {formatear_gc(gc_total)}")
-### ej. 5: así como está, el código truena con NameError porque total_gc y total_bases nunca se calculan; ¿dónde los irías acumulando mientras recorres las líneas de secuencia?
-Organismo Aspergillus, contig KU862635.1 Aspergillus sp. SY012 18S ribosomal RNA gene, partial sequence
-GC línea 2: .35
-TTTCTAATTCGGTACGTACAGATTCATATTCGTGAAATATGACACTTTGACGCTTACCGAGTAATTTAGT
-ATG en línea 2
-GC línea 3: .34
-ATG en línea 3
-GC línea 4: .44
-GC línea 5: .48
-ATG en línea 5
-GC línea 6: .60
-ATG en línea 6
-GC línea 7: .61
-GC línea 8: .41
-ATG en línea 8
-GC línea 9: .52
-GC línea 10: .51
-GC línea 11: .70
-GC línea 12: .45
-ATG en línea 12
-GC línea 13: .48
-ATG en línea 13
-GC línea 14: .45
-GC línea 15: .50
-ATG en línea 15
-GC línea 16: .55
-ATG en línea 16
-GC línea 17: .54
-ATG en línea 17
-GC línea 18: .47
-GC línea 19: .48
-ATG en línea 19
-GC línea 20: .61
-GC línea 21: .61
-ATG en línea 21
-GC línea 22: .62
-ATG en línea 22
-GC línea 23: .55
-GC línea 24: .55
-ATG en línea 24
-GC línea 25: .65
-ATG en línea 25
-GC línea 26: .46
-GC total del archivo: .51
-
 
 
 (2 a 8 puntos según la dificultad)

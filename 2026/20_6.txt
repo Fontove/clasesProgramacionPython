@@ -1,0 +1,2 @@
+###Problemas a corregir: ej. 1-3: falta (el archivo está vacío)
+### ej. 1-3: falta (el archivo está vacío); sube de nuevo tu "Tarea 6.py" con tu código, ya que el archivo del repositorio no tiene contenido

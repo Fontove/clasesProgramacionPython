@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 2: no recorre las líneas del archivo
+###Tarea completa entregada
 Tarea 5.
 
 Dado el archivo fasta, hacer un programa con las siguientes funciones
@@ -30,20 +30,22 @@ with open(archivo, "r") as fasta:
 
 
 2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
+archivo = "vitiligo_homosapiens.fasta"
+
 numero = 0
 
-for linea in archivo:
-### ej. 2: aquí archivo es el texto "vitiligo_homosapiens.fasta" (el nombre), no el archivo abierto, así que el for recorre letra por letra del nombre (GC línea 1..26: 0.00); ¿qué te falta para leer las líneas del fasta?
-    numero = numero + 1
+with open(archivo, "r") as fasta:
 
-    if not linea.startswith(">") and linea.strip() != "":
-        G = linea.upper().count("G")
-        C = linea.upper().count("C")
+    for linea in fasta:
+        numero = numero + 1
 
-        GC = (G + C) / len(linea.strip())
+        if not linea.startswith(">") and linea.strip() != "":
+            G = linea.upper().count("G")
+            C = linea.upper().count("C")
 
-        print(f"GC línea {numero}: {GC:.2f}")
+            GC = (G + C) / len(linea.strip())
 
+            print(f"GC línea {numero}: {GC:.2f}")
 
 3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
 
