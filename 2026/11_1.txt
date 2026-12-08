@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: la redacción de tus comentarios no parece tuya y el comentario "# Ho14" no coincide con lo que imprime el código; explícame con tus palabras qué hace cada línea del inciso 3a y por qué find puede regresar 0 o -1.
 # 1. ¿Cómo podemos concatenar un número a un string?
 # Convertimos el número a texto con str() y concatenamos con +.
 dia = 28

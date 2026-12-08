@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (str.maketrans, comprensión de listas, enumerate con start=1, el formato :.2f, os.path, una función main); explícame con tus palabras qué hace cada una y por qué la usaste.
 Tarea 5
 
 Dado el archivo FASTA, hacer un programa con las siguientes funciones.

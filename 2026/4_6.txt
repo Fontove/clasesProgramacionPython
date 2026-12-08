@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (docstrings """...""", if __name__ == "__main__", dict.get); explícame con tus palabras qué hace cada una y por qué la usaste.
 Tarea 6.
 
 (3 puntos)

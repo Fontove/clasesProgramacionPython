@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: la redacción de tus explicaciones no parece tuya (por ejemplo "template literals", que es de otro lenguaje); explícame con tus palabras qué es una f-string y cómo unir un número a un texto.
 Tarea1
 
 1. Cómo podemos concatenar un número a un string? (.5 punto)

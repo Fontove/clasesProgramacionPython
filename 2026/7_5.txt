@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (os.getcwd, os.path.basename, input, format con ".2f", dict.get, continue); explícame con tus palabras qué hace cada una y por qué la usaste.
 import os
 
 print("Directorio actual:")

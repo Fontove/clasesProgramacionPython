@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (os.path.splitext/basename, with open, formato :.2f); explícame con tus palabras qué hace cada una y por qué la usaste.
 Tarea 5.
 
 Dado el archivo fasta, hacer un programa con las siguientes funciones

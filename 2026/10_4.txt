@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (ord, chr, la división entera //, comparaciones encadenadas como "a" <= c <= "z"); explícame con tus palabras qué hace cada una y por qué la usaste.
 complemento
 
 Tarea 4.

@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (str.maketrans, translate, "if not s"); explícame con tus palabras qué hace cada una y por qué la usaste.
 Tarea 4.
 
 Escribir funciones que reciban los parámetros indicados (input) y regrese el valor indicado (output).

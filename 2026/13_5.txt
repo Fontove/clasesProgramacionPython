@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (pathlib, str.maketrans/translate, enumerate(start=1), encoding="utf-8", formato :.2f); explícame con tus palabras qué hace cada una y por qué la usaste.
 
 from pathlib import Path
 

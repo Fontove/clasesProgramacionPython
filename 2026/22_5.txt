@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (pathlib, str.maketrans, divmod, comprensión de listas, docstring, enumerate(start=1), formato :02d) y la explicación del formato BIOM no parece redactada por ti; explícame con tus palabras qué hace cada una y por qué la usaste.
 from pathlib import Path
 
 

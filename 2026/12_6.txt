@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (raise ValueError); explícame con tus palabras qué hace y qué le pasa a tu programa cuando se ejecuta.
  Tarea 6
 
 # 1. Lista que funciona como conjunto

@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (docstrings, raise ValueError, any() con generador); explícame con tus palabras qué hace cada una y por qué la usaste.
 # Tarea 6: contenedores
 
 

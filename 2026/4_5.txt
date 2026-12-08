@@ -1,4 +1,5 @@
 ###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (os.path, input, format con ".2f", dict.get, continue, guardar las últimas 2 letras para buscar ATG); explícame con tus palabras qué hace cada una y por qué la usaste.
 
 
 import os

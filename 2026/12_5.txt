@@ -1,4 +1,5 @@
 ###Problemas a corregir: tarea idéntica a la de otro compañero
+### Nota: usas herramientas que no vimos en clase (pathlib, str.maketrans/translate, enumerate(start=1), encoding="utf-8", formato :.2f); explícame con tus palabras qué hace cada una y por qué la usaste.
 TAREA 5
 ### Esta tarea es idéntica (código, salida y explicación) a la de otro compañero; la tarea debe ser tu propio trabajo: rehazla con tus palabras y tu código
 from pathlib import Path
