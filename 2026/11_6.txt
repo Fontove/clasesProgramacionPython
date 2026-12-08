@@ -1,0 +1,97 @@
+###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase ("".join, .get con valor por defecto, range con paso 3 hasta len(secuencia) - 2); explícame con tus palabras qué hace cada una y por qué la usaste.
+# Tarea 6
+#(3 puntos)
+# 1.Construye una lista que funcione como un conjunto (set). Esto es, construye una función a la que le pasas una lista y un elemento que agregar pero sólo lo agregue si no existe dentro de la lista, también hay que hacer una función que agregue valores (si la llave no existe hay que agregarla y si ya existe hay que sobre-escribir su valor).
+
+def agregar_si_falta(elementos, nuevo):
+    if nuevo not in elementos:
+        elementos.append(nuevo)
+    return elementos
+
+
+assert agregar_si_falta([1, 2, 3], 4) == [1, 2, 3, 4]
+assert agregar_si_falta([1, 2, 3], 2) == [1, 2, 3]
+assert agregar_si_falta([], "A") == ["A"]
+
+coleccion = [1, 2, 3]
+agregar_si_falta(coleccion, 3)  # No duplica el 3.
+agregar_si_falta(coleccion, 7)
+print(coleccion)  # [1, 2, 3, 7]
+
+
+#(4 puntos)
+#2. Construye dos listas que funcionen juntas como un diccionario. Por ejemplo, simular el diccionario 
+#d = {'uno':1, 'dos':2, 'tercero':3}
+#Utilizando las listas debe poder responder
+#"la llave uno, tiene valor 1"
+#Sugerencia, usar el método index de las listas para buscar la llave y luego el índice para buscar el valor correspondiente.
+llaves = ["uno", "dos", "tercero"]
+valores = [1, 2, 3]
+
+
+def guardar(llaves, valores, llave, valor):
+    if llave in llaves:
+        indice = llaves.index(llave)
+        valores[indice] = valor
+    else:
+        llaves.append(llave)
+        valores.append(valor)
+
+
+def buscar(llaves, valores, llave):
+    if llave not in llaves:
+        return f"La llave {llave} no existe."
+    indice = llaves.index(llave)
+    return f"La llave {llave} tiene el valor {valores[indice]}."
+
+
+print(buscar(llaves, valores, "uno"))
+guardar(llaves, valores, "cuatro", 4)  # Agrega una llave nueva.
+print(buscar(llaves, valores, "cuatro"))
+guardar(llaves, valores, "uno", 100)  # Actualiza el valor existente.
+print(buscar(llaves, valores, "uno"))
+print(buscar(llaves, valores, "cinco"))
+
+
+# (3 puntos)
+#3. Hacer una función que convierta un string con nucleótidos en la proteína correspondiente. Sugerencia, crea un diccionario del código genético. Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3.
+codigo_genetico = {
+    "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L",
+    "CTT": "L", "CTC": "L", "CTA": "L", "CTG": "L",
+    "ATT": "I", "ATC": "I", "ATA": "I", "ATG": "M",
+    "GTT": "V", "GTC": "V", "GTA": "V", "GTG": "V",
+    "TCT": "S", "TCC": "S", "TCA": "S", "TCG": "S",
+    "CCT": "P", "CCC": "P", "CCA": "P", "CCG": "P",
+    "ACT": "T", "ACC": "T", "ACA": "T", "ACG": "T",
+    "GCT": "A", "GCC": "A", "GCA": "A", "GCG": "A",
+    "TAT": "Y", "TAC": "Y", "TAA": "*", "TAG": "*",
+    "CAT": "H", "CAC": "H", "CAA": "Q", "CAG": "Q",
+    "AAT": "N", "AAC": "N", "AAA": "K", "AAG": "K",
+    "GAT": "D", "GAC": "D", "GAA": "E", "GAG": "E",
+    "TGT": "C", "TGC": "C", "TGA": "*", "TGG": "W",
+    "CGT": "R", "CGC": "R", "CGA": "R", "CGG": "R",
+    "AGT": "S", "AGC": "S", "AGA": "R", "AGG": "R",
+    "GGT": "G", "GGC": "G", "GGA": "G", "GGG": "G",
+}
+
+
+def traducir_adn(secuencia):
+    secuencia = secuencia.upper()
+    aminoacidos = []
+
+    for inicio in range(0, len(secuencia) - 2, 3):
+        codon = secuencia[inicio:inicio + 3]
+        aminoacidos.append(codigo_genetico.get(codon, "?"))
+
+    return "".join(aminoacidos)
+
+
+# Estas pruebas cubren mayúsculas, minúsculas, una cola incompleta y entrada vacía.
+assert traducir_adn("ATGGCCTAA") == "MA*"
+assert traducir_adn("atggcctaa") == "MA*"
+assert traducir_adn("ATGGC") == "M"
+assert traducir_adn("ATGG") == "M"
+assert traducir_adn("") == ""
+
+print(traducir_adn("ATGGCCTAA"))  # MA*
