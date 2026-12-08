@@ -1,0 +1,111 @@
+###Tarea completa entregada
+tarea_5
+
+(1 punto)
+1. Para todos los encabezados, lo imprima en el formato
+"Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">""
+
+(2 punto)
+2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
+
+(2 puntos)
+3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
+
+(2 punto)
+4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>"
+
+(1 punto)
+5. Calcule el contenido GC total del archivo y lo imprima al final en formato "GC total del archivo: <GC>"
+
+nombre = "sequence.fasta"
+organismo = nombre.replace(".fasta", "")
+
+archivo = open(nombre, "r")
+
+numero = 0          
+primera = False    
+total_gc = 0
+total_bases = 0
+
+for linea in archivo:
+    numero = numero + 1
+    linea = linea.strip()      
+    if linea == "":           
+        continue
+
+    if linea.startswith(">"):
+       
+        print("Organismo " + organismo + ", contig " + linea[1:])
+        primera = True
+    else:
+        secuencia = linea.upper()   
+
+       
+        gc = secuencia.count("G") + secuencia.count("C")
+        print("GC línea " + str(numero) + ": " + str(round(gc / len(secuencia), 2)))
+
+        
+        if primera:
+            complementaria = ""
+            for base in secuencia:
+                if base == "A":
+                    complementaria = complementaria + "T"
+                elif base == "T":
+                    complementaria = complementaria + "A"
+                elif base == "G":
+                    complementaria = complementaria + "C"
+                elif base == "C":
+                    complementaria = complementaria + "G"
+                else:
+                    complementaria = complementaria + "N"
+            print(complementaria)
+            primera = False
+
+        
+        if "ATG" in secuencia:
+            print("ATG en línea " + str(numero))
+
+        total_gc = total_gc + gc
+        total_bases = total_bases + len(secuencia)
+
+archivo.close()
+
+
+print("GC total del archivo: " + str(round(total_gc / total_bases, 2)))
+
+
+
+(2 a 8 puntos según la dificultad)
+6. Para el formato que te toca, explicar el nombre, extensión del archivo, para qué se usa, en qué consiste (qué reglas debe seguir el archivo para cumplir el formato) y un ejemplo. 
+
+stockholm
+
+Nombre:formato Stockhol
+Extensión:.sto / .stk
+Para qué se usa: para guardar alineamientos múltiples de secuencias (proteínas, ARN o ADN) junto con anotaciones. Lo usan bases de datos como Pfam y Rfam, y programas como HMMER e Infernal.
+
+Reglas
+
+La primera línea debe ser # STOCKHOLM 1.0.
+Cada línea de secuencia lleva el nombre, uno o más espacios y la secuencia alineada. El nombre no lleva espacios.
+Los huecos (gaps) se representan normalmente con - o ..
+Las secuencias alineadas deben tener la misma longitud.
+El alineamiento termina con una línea //.
+Las anotaciones son opcionales y empiezan así:
+Marca	Qué anota	Ejemplo
+#=GF	todo el archivo o familia	identificador, descripción
+#=GC	cada columna del alineamiento	estructura consenso
+#=GS	una secuencia	organismo, número de acceso
+#=GR	cada posición de una secuencia	estructura secundaria
+
+Ejemplo (inventado):
+
+# STOCKHOLM 1.0
+#=GF ID   EjemploARN
+#=GF DE   Horquilla de ARN de ejemplo
+#=GS seq1 DE Primera secuencia
+
+seq1          GGGAC-UUCGGUCCC
+seq2          GGGACAUUCGGUCCC
+seq3          GGAAC-UUCGGUUCC
+#=GC SS_cons  <<<<<.....>>>>>

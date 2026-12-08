@@ -1,55 +1,39 @@
-###Problemas a corregir: ej. 3: el ejemplo de break no corre; ej. 4: falta programar find sobre palabra
-. Investigar cómo se usa el operador módulo (modulus) en python, explicarlo con sus palabras y poner un ejemplo. (1 punto)
-R= El operador modulo se representa con el simbolo " % ", y sirve para saber si un numero es par o impar. Tambien crea patrones repetitivos, limitar rangos y calcular ciclos de tiempo.
-Ejemplo:
-numero = 7
-if numero % 2 == 0:
-    print(f"El {numero} es par")
-else:
-    print(f"El {numero} es impar")  # <- Imprime esto, porque 7 % 2 sobra 1
-print("-" * 20)
-for i in range(1, 7):
-    grupo = i % 3
-    print(f"Elemento {i} asignado al grupo: {grupo}")
+###Tarea completa entregada
+ 1. Operador módulo (%)
+ El operador % regresa el residuo de una división entera.
+ Sirve, por ejemplo, para saber si un número es par o múltiplo de otro.
+print(7 % 3)   # 1, porque 7 = 3*2 + 1
+print(6 % 3)   # 0, porque 6 es múltiplo de 3
 
-2. Crear una lista vacía y llenarla con los números pares del 2 al 50 (2,4,6,8,...,48,50) utilizando un for y un condicional para controlar que sólo los pares se agreguen.  (2 puntos)
-R=
-numeros_pares = []
 
-for numero in range(2, 51):
-    if numero % 2 == 0:
-        numeros_pares.append(numero)
+ 2. Lista de pares del 2 al 50
+pares = []
+for n in range(2, 51):
+    if n % 2 == 0:
+        pares.append(n)
+print(pares)
 
-print(numeros_pares)
 
-3. Investigar para qué sirve el comando "break" en un for, explicarlo con sus palabras y hacer un ejemplo. (1 punto)
-R=El comando break sirve para detener y salir inmediatamente de un ciclo for (o while) sin importar cuántas vueltas o elementos le falten por recorrer.
-Ejemplos:
-pasajeros = ["Ana", "Carlos", "Luis", "Marta", "Sofía", "Diego", "Elena"] for persona in pasajeros: print(f"Revisando boleto de: {persona}...") if persona == "Marta": print("Encontrado Este es tu asiento. Puedes subir al avión.") break # Frena el ciclo de inmediato. Ya no revisa a Sofía, Diego ni Elena. print(" El proceso de abordaje continuó para los demás.")   
-### Este ejemplo está en una sola línea y no corre (SyntaxError): ¿cómo separas en líneas y con sangría el for, el if y el break?
-
-4. Programar el método find de los strings a mano. (2 puntos) Sugerencia: utilizar break cuando encuentren lo que buscan
-palabra = 'banana'
-# regresar la posición de la primera 'a'
-R= 
-pasajeros = ["Ana", "Carlos", "Luis", "Marta", "Sofía", "Diego", "Elena"]
-
-for persona in pasajeros:
-    print(f"Revisando boleto de: {persona}...")
-    if persona == "Tu Nombre":
-        print("Encontrado. Este es tu asiento. Puedes subir al avión.")
+ 3. break
+ break detiene el ciclo inmediatamente, aunque falten elementos por recorrer.
+for n in range(1, 100):
+    print(n)
+    if n == 5:
         break
 
-print("El proceso de abordaje continuó para los demás.")
-### ej. 4: este código es el ejemplo de break del ej. 3 y no programa find: ¿cómo recorres palabra = 'banana' para regresar la posición de la primera 'a'?
 
-5. Imprimir todos los números de la siguiente lista utilizando ciclos: (4 puntos)
-R= 
+ 4. find a mano
+palabra = 'banana'
+posicion = -1
+for i in range(len(palabra)):
+    if palabra[i] == 'a':
+        posicion = i
+        break
+print(posicion)
+
+
+ 5. Imprimir los números de la lista de listas
 lista = [[1], [1, 2], [1, 2, 3], [1, 2, 3, 4], [1, 2, 3, 4, 5]]
-
 for sublista in lista:
     for numero in sublista:
         print(numero)
-
-lista = [, [1,2], [1,2,3], [1,2,3,4], [1,2,3,4,5] ] for sublista in lista: for numero in sublista: print(numero)
-### Nota: esta copia en una sola línea no corre (SyntaxError); deja sólo la versión de arriba, que sí funciona.
