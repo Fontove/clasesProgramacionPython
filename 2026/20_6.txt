@@ -1,2 +1,111 @@
-###Problemas a corregir: ej. 1-3: falta (el archivo está vacío)
-### ej. 1-3: falta (el archivo está vacío); sube de nuevo tu "Tarea 6.py" con tu código, ya que el archivo del repositorio no tiene contenido
+###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (anotaciones de tipo, docstrings, raise ValueError, if __name__ == "__main__"); explícame con tus palabras qué hace cada una y por qué la usaste.
+
+# Tarea 6.
+#
+# (3 puntos)
+# 1. Construye una lista que funcione como un conjunto (set). Esto es, construye una función a la que le pasas una lista y un elemento que agregar pero sólo lo agregue si no existe dentro de la lista, también hay que hacer una función que agregue valores (si la llave no existe hay que agregarla y si ya existe hay que sobre-escribir su valor).
+# (4 puntos)
+# 2. Construye dos listas que funcionen juntas como un diccionario. Por ejemplo, simular el diccionario
+# d = {'uno':1, 'dos':2, 'tercero':3}
+# Utilizando las listas debe poder responder
+# "la llave uno, tiene valor 1"
+# Sugerencia, usar el método index de las listas para buscar la llave y luego el índice para buscar el valor correspondiente.
+#
+# (3 puntos)
+# 3. Hacer una función que convierta un string con nucleótidos en la proteína correspondiente. Sugerencia, crea un diccionario del código genético. Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3.
+
+
+# --- 1. Lista como conjunto (set) y gestión de pares llave-valor ---
+
+def agregar_a_conjunto(lista: list, elemento) -> list:
+    """Agrega 'elemento' a 'lista' solo si no existe ya en ella."""
+    if elemento not in lista:
+        lista.append(elemento)
+    return lista
+
+
+def agregar_o_actualizar_par(llaves: list, valores: list, llave, valor) -> None:
+    """Si 'llave' no existe, la agrega junto con 'valor'; si existe, sobreescribe 'valor'."""
+    if llave in llaves:
+        indice = llaves.index(llave)
+        valores[indice] = valor
+    else:
+        llaves.append(llave)
+        valores.append(valor)
+
+
+# --- 2. Dos listas funcionando como diccionario ---
+
+llaves = ["uno", "dos", "tercero"]
+valores = [1, 2, 3]
+
+
+def consultar_llave(llaves: list, valores: list, llave) -> str:
+    """Busca 'llave' con index() y devuelve el mensaje con su valor correspondiente."""
+    if llave not in llaves:
+        return f"La llave {llave}, no existe"
+    indice = llaves.index(llave)
+    return f"la llave {llave}, tiene valor {valores[indice]}"
+
+
+# --- 3. Traducción de secuencia de nucleótidos a proteína ---
+
+CODIGO_GENETICO = {
+    "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L",
+    "TCT": "S", "TCC": "S", "TCA": "S", "TCG": "S",
+    "TAT": "Y", "TAC": "Y", "TAA": "*", "TAG": "*",
+    "TGT": "C", "TGC": "C", "TGA": "*", "TGG": "W",
+    "CTT": "L", "CTC": "L", "CTA": "L", "CTG": "L",
+    "CCT": "P", "CCC": "P", "CCA": "P", "CCG": "P",
+    "CAT": "H", "CAC": "H", "CAA": "Q", "CAG": "Q",
+    "CGT": "R", "CGC": "R", "CGA": "R", "CGG": "R",
+    "ATT": "I", "ATC": "I", "ATA": "I", "ATG": "M",
+    "ACT": "T", "ACC": "T", "ACA": "T", "ACG": "T",
+    "AAT": "N", "AAC": "N", "AAA": "K", "AAG": "K",
+    "AGT": "S", "AGC": "S", "AGA": "R", "AGG": "R",
+    "GTT": "V", "GTC": "V", "GTA": "V", "GTG": "V",
+    "GCT": "A", "GCC": "A", "GCA": "A", "GCG": "A",
+    "GAT": "D", "GAC": "D", "GAA": "E", "GAG": "E",
+    "GGT": "G", "GGC": "G", "GGA": "G", "GGG": "G",
+}
+
+
+def traducir_a_proteina(secuencia: str, descartar_incompletos: bool = True) -> str:
+    """Convierte una secuencia de nucleótidos (ADN/ARN) en proteína usando el código genético."""
+    sec_limpia = secuencia.strip().upper().replace("U", "T")
+    longitud_util = len(sec_limpia) - (len(sec_limpia) % 3)
+
+    if not descartar_incompletos and len(sec_limpia) % 3 != 0:
+        raise ValueError("La longitud de la secuencia de nucleótidos no es múltiplo de 3.")
+
+    proteina = []
+    for i in range(0, longitud_util, 3):
+        codon = sec_limpia[i:i + 3]
+        if codon in CODIGO_GENETICO:
+            proteina.append(CODIGO_GENETICO[codon])
+        else:
+            proteina.append("X")
+
+    return "".join(proteina)
+
+
+if __name__ == "__main__":
+    # Prueba punto 1
+    conjunto_lista = []
+    agregar_a_conjunto(conjunto_lista, "A")
+    agregar_a_conjunto(conjunto_lista, "A")
+    agregar_a_conjunto(conjunto_lista, "T")
+    print("Conjunto como lista:", conjunto_lista)
+
+    agregar_o_actualizar_par(llaves, valores, "cuarto", 4)
+    agregar_o_actualizar_par(llaves, valores, "dos", 20)
+    print("Llaves:", llaves)
+    print("Valores:", valores)
+
+    # Prueba punto 2
+    print(consultar_llave(llaves, valores, "uno"))
+
+    # Prueba punto 3
+    print("Proteína (múltiplo de 3):", traducir_a_proteina("ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGA"))
+    print("Proteína (con sobrantes):", traducir_a_proteina("ATGGCCAT"))

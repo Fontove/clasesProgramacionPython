@@ -1,2 +1,88 @@
-###Problemas a corregir: ej. 1-5: falta (el archivo está vacío)
-### ej. 1-5: falta (el archivo está vacío); sube de nuevo tu "Tarea 5.py" con tu código, ya que el archivo del repositorio no tiene contenido
+###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (sys.argv, str.maketrans, if __name__ == "__main__", anotaciones de tipo); explícame con tus palabras qué hace cada una y por qué la usaste.
+#Tarea 5.
+
+#Dado el archivo fasta, hacer un programa con las siguientes funcioens
+
+# 1. Para todos los encabezados, lo imprima en el formato
+# "Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">""
+# 2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
+# 3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
+# 4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>"
+# 5. Calcule el contenido GC total del archivo y lo imprima al final en formato "GC total del archivo: <GC>"
+
+import os
+import sys
+
+
+def formato_gc(valor: float) -> str:
+    redondeado = round(valor, 2)
+    if redondeado == 0.0:
+        return "0"
+    if redondeado == 1.0:
+        return "1"
+    texto = f"{redondeado:.2f}"
+    return texto[1:] if texto.startswith("0") else texto
+
+
+def secuencia_complementaria(secuencia: str) -> str:
+    complemento = str.maketrans({
+        "A": "T", "T": "A", "C": "G", "G": "C",
+        "a": "t", "t": "a", "c": "g", "g": "c",
+    })
+    return secuencia.translate(complemento)
+
+
+def procesar_fasta(ruta_archivo: str) -> None:
+    nombre_base = os.path.splitext(os.path.basename(ruta_archivo))[0]
+
+    total_gc = 0
+    total_bases = 0
+    primera_secuencia_del_segmento = False
+
+    with open(ruta_archivo, "r", encoding="utf-8") as archivo:
+        for num_linea, linea in enumerate(archivo, start=1):
+            linea_limpia = linea.strip()
+            if not linea_limpia:
+                continue
+
+            # 1. Encabezados
+            if linea_limpia.startswith(">"):
+                contenido_encabezado = linea_limpia[1:].strip().replace(" ", "")
+                print(f"Organismo {nombre_base}, contig {contenido_encabezado}")
+                primera_secuencia_del_segmento = True
+                continue
+
+            sec = linea_limpia
+            sec_upper = sec.upper()
+
+            # 2. Contenido GC por línea de secuencia
+            g_count = sec_upper.count("G")
+            c_count = sec_upper.count("C")
+            bases_count = sum(sec_upper.count(b) for b in ("A", "T", "C", "G"))
+
+            if bases_count > 0:
+                gc_linea = (g_count + c_count) / bases_count
+                print(f"GC línea {num_linea}: {formato_gc(gc_linea)}")
+                total_gc += (g_count + c_count)
+                total_bases += bases_count
+            else:
+                print(f"GC línea {num_linea}: 0")
+
+            # 3. Secuencia complementaria de la primera secuencia de cada segmento
+            if primera_secuencia_del_segmento:
+                print(secuencia_complementaria(sec))
+                primera_secuencia_del_segmento = False
+
+            # 4. Línea donde se encuentra el codón "ATG"
+            if "ATG" in sec_upper:
+                print(f"ATG en línea {num_linea}")
+
+    # 5. Contenido GC total del archivo
+    gc_total = (total_gc / total_bases) if total_bases > 0 else 0.0
+    print(f"GC total del archivo: {formato_gc(gc_total)}")
+
+
+if __name__ == "__main__":
+    archivo_entrada = sys.argv[1] if len(sys.argv) > 1 else "humano.fasta"
+    procesar_fasta(archivo_entrada)
