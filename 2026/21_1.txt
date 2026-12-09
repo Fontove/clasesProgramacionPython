@@ -1,97 +1,118 @@
 ###Tarea completa entregada
 . Cómo podemos concatenar un número a un string? (.5 punto)
->>>a="hola profe pongame "
->>>b=10
->>>a+str(b)
-'Hola profe pongame 10'
-### Nota: la salida pegada no coincide con lo que imprime tu código (mayúscula); revisa qué da realmente a+str(b).
+
+edad = 15
+mensaje = "Tengo " + str(edad) + " años"
+print(mensaje)
+
+Tengo 15 años
+
 2. De qué tipo son las variables justifica la respuesta (1.5 puntos)
 
- a = "1": es una palabra, ya que las palabras en python deben ir en comillas para su uso ya que si no se utilizan de esta manera se toma como una variable
-### Nota: ¿cuál es el nombre del tipo en Python para "una palabra"? Revisa qué da type("1").
- b = 1.0: es un float ya que es un número decimal
- c = 1.5 + True: es un float, ya que el resultado de la suma de ambos es un decimal
- d = 1.5 + 2.5: es un float, aunque el resultado sea un entero paython toma el decimal y lo deja como float
- e = 1 + True: es un int, ya  que el resultado da un entero que seria 2
- f = False + True: es un int, ya que el valor de F y T es 0 y 1 respectivamente, al hacer una suma el resultado es un entero
- g = True * 0: es un int, ya que el resultado de la operacion da 0, siendo un numero entero dentro de paython
-
+ a = "1"  Es str por q esta entre comillas así que es texto aunque parezca número.
+ b = 1.0   Es float por q tiene un punto decimal.
+ c = 1.5 +    True True vale 1 entonces es 1.5 + 1 = 2.5 como tiene decimal es float.
+ d = 1.5 + 2.5   Al sumar  dos decimales da decimal aunque el resultado sea 4 queda como 4.0 asi q es float.
+ e = 1 + True   True vale 1 entonces 1 + 1 = 2 como no hay decimales así que es int.
+ f = False + True   Como false vale 0 y true 1 asi que 1+0= 1 es int.
+ g = True * 0   Es int por q True vale 1 asi q si multiplicamos 1*0 nos da 1 asi q es un entero. 
+### Nota: revisa el paso intermedio: ¿cuánto da 1*0? La conclusión (int) está bien.
+ 
 3. Manipulando la variable palabra (concatenando y con los métodos de strings), convertirla (2 puntos)
+
  a. cambiar algunas letras por números
-	palabra = "Hola" 
-	en "Ho14"
- b. remover espacios
-	palabra = "  Hola"
-	en "Hola"
- c. cambiar mayúsculas y minúsculas
-    palabra = "HoLa"
-	en "hOlA"
- d. poner la primera en mayúscula
-	palabra = "hola"
-	en "Hola"
-cambiar algunas letras por números
 	palabra = "hola" 
 	en "Ho14"
->>> palabra="hola"
->>> palabra[0:2]+str(14)
-'ho14'
-### Nota: casi; el resultado pedido es "Ho14", ¿qué le falta a tu "ho14"?
+
+palabra = "hola"
+
+palabra = palabra.replace("h", "H")
+palabra = palabra.replace("l", "1")
+palabra = palabra.replace("a", "4")
+
+print(palabra)
+Hol4
+### Nota: casi; el resultado pedido es "Ho14", ¿qué letra te falta cambiar?
+
  b. remover espacios
 	palabra = "  hola"
 	en "hola"
->>> palabra=" hola"
->>> palabra[1:5]
-'hola'
-### Nota: el corte funciona con " hola" (un espacio), pero el enunciado tiene "  hola" (dos espacios). ¿Qué te daría palabra[1:5] en ese caso? ¿Hay algún método que funcione sin importar cuántos espacios haya?
+
+palabra = "  hola"
+palabra = palabra.strip()
+
+print(palabra)
+hola
+
  c. cambiar mayúsculas y minúsculas
     palabra = "HoLa"
 	en "hOlA"
->>> palabra="HoLa"
->>> palabra.swapcase()
-'hOlA' Para este invesigue el metodo ya que no se me ocurrio con lo que vimos en clase :(
+
+palabra = "HoLa"
+palabra = palabra.swapcase()
+
+print(palabra)
+hOlA
+
  d. poner la primera en mayúscula
 	palabra = "hola"
 	en "Hola"
->>> palabra="hola"
->>> a="H"
->>> a+palabra[1:4]
-'Hola'
+
+palabra = "hola"
+palabra = palabra.capitalize()
+
+print(palabra)
+Hola
+
 4. Explica qué hacen los métodos y da un ejemplo: (2 puntos)
- a. count()
- b. find()
- c. isdigit()
- d. replace()
->>> a="Dressrosa"
->>> print(a.count("s"))
-### Nota: falta explicar qué hace count(); ¿qué devuelve tu ejemplo y por qué?
- b. find() Permite buscar dentro de una cadena una subcadena
->>> b="UNAM super kul"
->>> print(b.find("super"))
- c. isdigit(): Comprueba que todos los caracteres de la cadena con numeros si si es True si tiene cualquier otro caracter es False
->>> c="1,2,3,4,5,6,7,8"
->>> print(c.isdigit())
-False
-d. replace(): Remplaza partes una cadena por otra pero no modifica la cadena original
->>> a="Feliz cumpleaños"
->>> b=a.replace("cumpleaños","navidad")
->>> print(b)
-Feliz navidad
+ a. count() La funcion de count es contar cuantas palabras en especifico ay en un texto.
+### Nota: tu ejemplo cuenta letras, no palabras; ¿qué cuenta exactamente count()?
+
+palabra = "rosa marta gato perro lino sol"
+cantidad = palabra.count("a")
+
+print(cantidad)
+4
+
+ b. find()  La funcion de find es buscar en q posicion esta un letra.
+
+palabra = "holaaaaaaas"
+posicion = palabra.find("s")
+
+print(posicion)
+10
+
+c. isdigit() isdigit va a buscar si el texto esta conformado solo por numeros.
+
+texto = "1234567889"
+resultado = texto.isdigit()
+
+print(resultado)
+True
+
+ d. replace() La funcion de replace va a cambiar una letra o texto por otra.
+
+palabra = "gato"
+palabra = palabra.replace("g", "p")
+
+print(palabra)
+pato
+
 5. Qué problema tiene declarar estas variables? (1.5 puntos)
  oración larga = 'hola mundo'
  palabra = 'hola' 'mundo'
+
 oración larga = 'hola mundo'
- palabra = 'hola' 'mundo'
->>> Frase larga= "Hola mundo"
-  File "<python-input-0>", line 1
-    Frase larga= "Hola mundo"
-          ^^^^^
-SyntaxError: invalid syntax La sintaxis es incorrecta por dejar el espacio en el nombre de las variables
+print(oración larga)  
+
+ File "/home/agrogen/bioinfo-setup/sam.py", line 1
+    oración larga = 'hola mundo'
+            ^^^^^
+SyntaxError: invalid syntax
+La variable tiene un espacio por lo q marcara error
+
 palabra = 'hola' 'mundo'
->>> palabra = 'hola' 'mundo'
->>> palabra
-'holamundo' Aunque exista un espacio aparante entre las variables al procesarse no existe solo se junta
-6. Investigar "fstring": qué son, cómo se usan y un ejemplo. (2.5 puntos)
-F en Fstring representa Format o formatear asi que es como formatear una cadena, pero mas bien se usa para modificarla de una manera optima sin tener que escribirla toda de nuevo
->>> nombre="Pablo"
->>> print(f"Hola {nombre} como estás")
-Hola Pablo como estás
+print(palabra)
+holamundo
+
+No marca error pero el resultado no es el q esperamos.

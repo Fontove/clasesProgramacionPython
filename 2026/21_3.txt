@@ -1,79 +1,89 @@
 ###Tarea completa entregada
 1. Investigar cómo se usa el operador módulo (modulus) en python, explicarlo con sus palabras y poner un ejemplo. (1 punto)
-El operador modulo es um simbolo que devuelve el residuo o resto de la divicion entre dos numeros 
+El operardor modulo sirve para sacar el residuo de una divicion.
 
-resultado=20%6
-print(resultado)
-2
+a = 7
+b = 2
+residuo = a % b
+
+print(residuo)
+1
+
 
 2. Crear una lista vacía y llenarla con los números pares del 2 al 50 (2,4,6,8,...,48,50) utilizando un for y un condicional para controlar que sólo los pares se agreguen.  (2 puntos)
 
-numeros_pares = []
-for numero in range(2, 51):
-    if numero % 2 == 0:
-        numeros_pares.append(numero)
-        print(numeros_pares)
-### Nota: el print está dentro del for, por eso la lista se imprime en cada vuelta; ¿dónde lo pondrías para verla sólo una vez al final?
-[2]
-[2, 4]
-[2, 4, 6]
-[2, 4, 6, 8]
-[2, 4, 6, 8, 10]
-[2, 4, 6, 8, 10, 12]
-[2, 4, 6, 8, 10, 12, 14]
-[2, 4, 6, 8, 10, 12, 14, 16]
-[2, 4, 6, 8, 10, 12, 14, 16, 18]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46]
-[2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48]
+pares = []
+
+for i in range(2, 51):
+    if i % 2 == 0:
+        pares.append(i)
+
+print(pares)
 [2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50]
 
 3. Investigar para qué sirve el comando "break" en un for, explicarlo con sus palabras y hacer un ejemplo. (1 punto)
+break se utiliza para para es como decir ya encotre lo q buscabas no sigas.
 
-Sirve para terminar o salir de un bucle de forma rapida cuando se cumple algo.
-
-for numero in range(1, 15):
-    if numero ==4:
+for i in range(1, 11):
+    if i == 5:
         break
-    print(numero)
+    print(i)
+
+print("Fin")
+### Nota: la salida pegada no coincide con lo que imprime tu código (con break en 5, ¿llega a imprimir 5, 6 y 7?); vuelve a correrlo y pega la salida real.
 1
 2
 3
+4
+5
+6
+7
+Fin
 
 4. Programar el método find de los strings a mano. (2 puntos) Sugerencia: utilizar break cuando encuentren lo que buscan
 palabra = 'banana'
 # regresar la posición de la primera 'a'
 
-palabra = "banana"
-buscar = "a"
-posicion = -1  # Si no se encuentra, se queda en -1
+palabra = 'banana'
+buscada = 'a'
+
+posicion = -1
 
 for i in range(len(palabra)):
-    if palabra[i] == buscar:
+    if palabra[i] == buscada:
         posicion = i
         break
 
-print(posicion)  # 1
+print(posicion)
+1
 
 5. Imprimir todos los números de la siguiente lista utilizando ciclos: (4 puntos)
+lista = [ [1], [1,2], [1,2,3], [1,2,3,4], [1,2,3,4,5] ]
+# 1
+# 1
+# 2
+# 1
+# 2
+# 3
+# 1
+# 2
+# 3
+# 4
+# 1
+# 2
+# 3
+# 4
+# 5
 lista = [ [1], [1,2], [1,2,3], [1,2,3,4], [1,2,3,4,5] ]
 
 for sublista in lista:
     for numero in sublista:
         print(numero)
-### Nota: la salida pegada no coincide con lo que imprime tu código (le faltan los primeros números: 1 de [1] y 1, 2 de [1,2]); vuelve a correrlo y pega la salida completa
+### Nota: la salida pegada tiene un 1 de más al inicio; vuelve a correr tu código y pega la salida real.
+1
+1
+1
+2
 1
 2
 3
