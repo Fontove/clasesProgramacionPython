@@ -1,31 +1,33 @@
 ###Tarea completa entregada
-### Nota: usas herramientas que no vimos en clase (comprensión de diccionario con dos for, .items(), "".join, .get con valor por defecto); explícame con tus palabras qué hace cada una y por qué la usaste.
 Tarea 6.
 
 (3 puntos)
-1. Construye una lista que funcione como un conjunto (set).
-Esto es, construye una función a la que le pasas una lista y un elemento que agregar pero sólo lo agregue si no existe dentro de la lista, 
+1. Construye una lista que funcione como un conjunto (set). 
+Esto es, construye una función a la que le pasas una lista y un elemento que agregar pero sólo lo agregue si no existe dentro de la lista,
 también hay que hacer una función que agregue valores (si la llave no existe hay que agregarla y si ya existe hay que sobre-escribir su valor).
 
-def agregar_a_conjunto(lista, elemento):
+def agregar_al_set(lista, elemento):
     if elemento not in lista:
         lista.append(elemento)
 
-
-def agregar_o_actualizar(diccionario, llave, valor):
+def agregar_valor(diccionario, llave, valor):
     diccionario[llave] = valor
 
-elementos = [1, 2, 3]
-agregar_a_conjunto(elementos, 2) 
-agregar_a_conjunto(elementos, 4)
+# Pruebas de agregar_al_set
+mi_set = []
+agregar_al_set(mi_set, 1)
+agregar_al_set(mi_set, 2)
+agregar_al_set(mi_set, 1)
+print(mi_set)
 
-print(elementos) 
-
-datos = {"nombre": "Pablo proo"}
-agregar_o_actualizar(datos, "apellido", "ramirez")
-agregar_o_actualizar(datos, "edad", 19)
-
-print(datos)
+# Pruebas de agregar_valor
+mi_dic = {}
+agregar_valor(mi_dic, "a", 10)
+print(mi_dic)
+agregar_valor(mi_dic, "a", 99)
+print(mi_dic)
+agregar_valor(mi_dic, "b", 5)
+print(mi_dic)
 
 (4 puntos)
 2. Construye dos listas que funcionen juntas como un diccionario. Por ejemplo, simular el diccionario 
@@ -37,72 +39,53 @@ Sugerencia, usar el método index de las listas para buscar la llave y luego el 
 llaves = ["uno", "dos", "tercero"]
 valores = [1, 2, 3]
 
+llave = "uno"
+posicion = llaves.index(llave)
+valor = valores[posicion]
 
-def consultar(llave, llaves, valores):
-    if llave in llaves:
-        indice = llaves.index(llave)
-        print(f"La llave {llave}, tiene valor {valores[indice]}")
-    else:
-        print(f"La llave {llave} no existe")
-
-
-consultar("uno", llaves, valores)
+print("la llave " + llave + ", tiene valor " + str(valor))
 
 (3 puntos)
 3. Hacer una función que convierta un string con nucleótidos en la proteína correspondiente. Sugerencia, crea un diccionario del código genético.
-Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3.
+Nota: los codones de paro comunmente se sustituyen por un asterisco (*). Tener cuidado con qué pasa si la secuencia no tiene una longitud múltiplo de 3
 
-codones_por_aminoacido = {
-    "Phe": "UUU UUC",
-    "Leu": "UUA UUG CUU CUC CUA CUG",
-    "Ile": "AUU AUC AUA",
-    "Met": "AUG",
-    "Val": "GUU GUC GUA GUG",
-    "Ser": "UCU UCC UCA UCG AGU AGC",
-    "Pro": "CCU CCC CCA CCG",
-    "Thr": "ACU ACC ACA ACG",
-    "Ala": "GCU GCC GCA GCG",
-    "Tyr": "UAU UAC",
-    "His": "CAU CAC",
-    "Gln": "CAA CAG",
-    "Asn": "AAU AAC",
-    "Lys": "AAA AAG",
-    "Asp": "GAU GAC",
-    "Glu": "GAA GAG",
-    "Cys": "UGU UGC",
-    "Trp": "UGG",
-    "Arg": "CGU CGC CGA CGG AGA AGG",
-    "Gly": "GGU GGC GGA GGG",
-    "*": "UAA UAG UGA",
+codigo = {
+    "TTT": "F", "TTC": "F", "TTA": "L", "TTG": "L",
+    "CTT": "L", "CTC": "L", "CTA": "L", "CTG": "L",
+    "ATT": "I", "ATC": "I", "ATA": "I", "ATG": "M",
+    "GTT": "V", "GTC": "V", "GTA": "V", "GTG": "V",
+    "TCT": "S", "TCC": "S", "TCA": "S", "TCG": "S",
+    "CCT": "P", "CCC": "P", "CCA": "P", "CCG": "P",
+    "ACT": "T", "ACC": "T", "ACA": "T", "ACG": "T",
+    "GCT": "A", "GCC": "A", "GCA": "A", "GCG": "A",
+    "TAT": "Y", "TAC": "Y", "TAA": "*", "TAG": "*",
+    "CAT": "H", "CAC": "H", "CAA": "Q", "CAG": "Q",
+    "AAT": "N", "AAC": "N", "AAA": "K", "AAG": "K",
+    "GAT": "D", "GAC": "D", "GAA": "E", "GAG": "E",
+    "TGT": "C", "TGC": "C", "TGA": "*", "TGG": "W",
+    "CGT": "R", "CGC": "R", "CGA": "R", "CGG": "R",
+    "AGT": "S", "AGC": "S", "AGA": "R", "AGG": "R",
+    "GGT": "G", "GGC": "G", "GGA": "G", "GGG": "G"
 }
 
-codigo_genetico = {
-    codon: aminoacido
-    for aminoacido, codones in codones_por_aminoacido.items()
-    for codon in codones.split()
-}
+def Traducir(adn):
+    adn = adn.upper()
+    proteina = ""
+    posicion = 0
 
-
-def traducir_secuencia(secuencia):
-    secuencia = "".join(secuencia.upper().split()).replace("T", "U")
-    inicio = secuencia.find("AUG")
-
-    if inicio == -1:
-        return []
-
-    proteina = []
-
-    for posicion in range(inicio, len(secuencia) - 2, 3):
-        codon = secuencia[posicion:posicion + 3]
-        aminoacido = codigo_genetico.get(codon, "?")
-        proteina.append(aminoacido)
-
-        if aminoacido == "*":
-            break
+    while posicion + 2 < len(adn):
+        codon = adn[posicion] + adn[posicion + 1] + adn[posicion + 2]
+        proteina = proteina + codigo[codon]
+        posicion = posicion + 3
 
     return proteina
 
 
-resultado = traducir_secuencia("CCCAUGGCCUAAACG")
+print(Traducir("ATGGCC") == "MA")  
+print(Traducir("ATGTAA") == "M*")     
+print(Traducir("ATGGCCA") == "MA")  
+print(Traducir("ATGGCCAT") == "MA")   
+print(Traducir("AT") == "")      
+print(Traducir("") == "")             
 
-print(resultado)
+

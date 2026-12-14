@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 2: revisar el tipo de a = "1"
+###Tarea completa entregada
 1. Cómo podemos concatenar un número a un string? (.5 punto)
 Se puede usar el "str" para poder juntarse 
 >>> a="Hola profe pongame "
@@ -6,10 +6,10 @@ Se puede usar el "str" para poder juntarse
 >>> a+str(b)
 'Hola profe pongame 10'
 2. De qué tipo son las variables justifica la respuesta (1.5 puntos)
- a = "1"
->>> type(1)
-<class 'int'> Al ser un entero siempre es int
-### Revisar: probaste type(1), pero la variable es a = "1", con comillas. ¿Es lo mismo 1 que "1"? Prueba type con el valor tal como está escrito.
+a) "1"
+>>> x = "1"
+>>> print(type(x))
+<class 'str'> 
  b = 1.0
 >>> type(1.0)
 <class 'float'> Aunque matematicamente es un entero esta representado con un decimal

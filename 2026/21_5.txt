@@ -1,4 +1,4 @@
-###Problemas a corregir: ej. 2: falta; ej. 3: falta; ej. 4: falta; ej. 5: falta
+###Problemas a corregir: ej. 4: no encuentra el ATG en minúsculas del ejemplo; ej. 5: falta
 Tarea 5.
 
 Dado el archivo fasta, hacer un programa con las siguientes funcioens
@@ -22,15 +22,68 @@ imprimir_encabezados("16sVarios.fasta")
 
 (2 punto)
 2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato "GC línea <número de línea>: <GC"
-### Falta el ej. 2: ¿cómo calcularías el GC de cada línea de secuencia y llevarías la cuenta del número de línea?
+
+def GCcontent(adn):
+    if adn == "":
+        return 0
+    adn = adn.upper()
+    g = adn.count("G")
+    c = adn.count("C")
+    return (g + c) / len(adn)
+
+archivo = open("16sVarios.fasta")
+numero = 0
+
+for linea in archivo:
+    numero = numero + 1
+    linea = linea.replace("\n", "")
+    if linea != "":
+        if ">" not in linea:
+            gc = GCcontent(linea)
+            print("GC línea " + str(numero) + ": " + str(gc))
+
+archivo.close()
 
 (2 puntos)
 3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
-### Falta el ej. 3: ¿cómo detectas la primera línea después de cada encabezado y cómo obtienes su complementaria?
+
+def Complementaria(adn):
+    adn = adn.replace("A", "t")
+    adn = adn.replace("T", "a")
+    adn = adn.replace("C", "g")
+    adn = adn.replace("G", "c")
+    adn = adn.upper()
+    return adn
+
+archivo = open("16sVarios.fasta")
+primera = False
+
+for linea in archivo:
+    linea = linea.replace("\n", "")
+    if ">" in linea:
+        primera = True
+    elif linea != "":
+        if primera == True:
+            print(Complementaria(linea))
+            primera = False
+
+archivo.close()
 
 (2 punto)
 4. Imprima el número de línea donde encuentre el codón "ATG" en el formato "ATG en línea <número de línea>"
-### Falta el ej. 4: ¿cómo revisas si una línea contiene "ATG" (también en minúsculas)?
+
+archivo = open("16sVarios.fasta")
+numero = 0
+
+for linea in archivo:
+    numero = numero + 1
+    linea = linea.replace("\n", "")
+    if ">" not in linea:
+        if "ATG" in linea:
+### Con el ejemplo del enunciado, la línea 8 (atgCCCCCCCC) también debe imprimir "ATG en línea 8" y tu código no la encuentra; ¿qué pasa con las minúsculas?
+            print("ATG en línea " + str(numero))
+
+archivo.close()
 
 (1 punto)
 5. Calcule el contenido GC total del archivo y lo imprima al final en formato "GC total del archivo: <GC>"
@@ -40,6 +93,24 @@ ejemplo:
 fasta se usa para representar secuencias genómicas
 puede contener las secuencias de muchos organismos, cada una separada con un encabezado que comienza con ">"
 después del encabezado puede haber cualquier número de líneas con secuencias que pueden ser de nucleótidos o de aminoácidos
+
+archivo = open("secuencias.fasta")
+
+g_y_c = 0
+letras = 0
+
+for linea in archivo:
+    if ">" not in linea:
+        linea = linea.replace("\n", "")
+        g = linea.count("G")
+        c = linea.count("C")
+        g_y_c = g_y_c + g + c
+        letras = letras + len(linea)
+
+archivo.close()
+
+gc = g_y_c / letras
+print("GC total del archivo: " + str(gc))
 
 Ejemplo:
 Archivo fasta: "humano.fasta"
