@@ -54,6 +54,6 @@ print(palabra)
 se pone una "f" antes de las comillas y las variables se escriben entre { }
 
 carrera="ciencias agrogenomicas"
-nombre="Vane"
+nombre="Rosa"
 print(f"hola, soy {nombre} y mi carrrera es {carrera}.")
 

@@ -1,0 +1,115 @@
+###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (quitar_salto que también quita "\r", sacar el nombre del organismo letra por letra con break, la estructura de funciones que llama analizar_fasta); explícame con tus palabras qué hace cada parte y por qué la usaste.
+Dado el archivo fasta, hacer un programa con las siguientes funciones
+
+def quitar_salto(linea):
+    limpia = ""
+    for caracter in linea:
+        if caracter != "\n" and caracter != "\r":
+            limpia += caracter
+    return limpia
+
+
+1. Para todos los encabezados, lo imprima en el formato
+# "Organismo <el nombre del fasta>, contig <el contenido del encabezado, sin el ">""
+def imprimir_encabezado(organismo, linea):
+    contig = linea[1:]
+    print("Organismo " + organismo + ", contig " + contig)
+
+
+2. Para cada línea de secuencia genómica, imprima su contenido de GC en el formato
+# "GC línea <número de línea>: <GC>"
+def imprimir_gc_linea(secuencia, num_linea):
+    contador = 0
+    total = 0
+    for letra in secuencia:
+        total += 1
+        if letra == "G" or letra == "C" or letra == "g" or letra == "c":
+            contador += 1
+    if total > 0:
+        gc = contador / total
+    else:
+        gc = 0
+    print("GC línea " + str(num_linea) + ": " + str(gc))
+
+
+3. Para la primera secuencia de cada segmento, imprima su secuencia complementaria
+def complemento(secuencia):
+    nueva = ""
+    for letra in secuencia:
+        if letra == "A" or letra == "a":
+            nueva += "T"
+        elif letra == "T" or letra == "t":
+            nueva += "A"
+        elif letra == "G" or letra == "g":
+            nueva += "C"
+        elif letra == "C" or letra == "c":
+            nueva += "G"
+    return nueva
+
+
+4. Imprima el número de línea donde encuentre el codón "ATG" en el formato
+# "ATG en línea <número de línea>"
+def buscar_atg(secuencia, num_linea):
+    if "ATG" in secuencia.upper():
+        print("ATG en línea " + str(num_linea))
+
+
+5. Calcule el contenido GC total del archivo y lo imprima al final en formato
+# "GC total del archivo: <GC>"
+def analizar_fasta(nombre_archivo):
+    organismo = ""
+    for letra in nombre_archivo:
+        if letra == ".":
+            break
+        organismo += letra
+
+    fasta = open(nombre_archivo, "r")
+
+    num_linea = 0
+    primera_secuencia = False
+    gc_total = 0
+    bases_total = 0
+
+    for linea in fasta:
+        num_linea += 1
+        linea = quitar_salto(linea)
+
+        if linea != "":
+            if linea[0] == ">":
+                imprimir_encabezado(organismo, linea)
+                primera_secuencia = True
+            else:
+                imprimir_gc_linea(linea, num_linea)
+
+                if primera_secuencia:
+                    print(complemento(linea))
+                    primera_secuencia = False
+
+                buscar_atg(linea, num_linea)
+
+                for letra in linea:
+                    bases_total += 1
+                    if letra == "G" or letra == "C" or letra == "g" or letra == "c":
+                        gc_total += 1
+
+    fasta.close()
+
+    if bases_total > 0:
+        print("GC total del archivo: " + str(gc_total / bases_total))
+    else:
+        print("GC total del archivo: 0")
+
+
+analizar_fasta("ejemplo.fasta")
+
+
+6. Para el formato que te toca (Multiple Alignment Format), explicar el nombre,
+# extensión del archivo, para qué se usa, en qué consiste (reglas) y un ejemplo.
+El formato Multiple Alignment Format también conocido como MAF (con extensión .maf) es un archivo de texto plano que se usa para guardar alineamientos múltiples de secuencias de ADN entre varias especies o genomas, así se puede comparar qué partes son iguales o cambiaron entre ellas.
+Al principio del archivo lleva un encabezado con ##maf (por ejemplo ##maf version=1) y las líneas que empiezan con # sirven para poner comentarios; los alineamientos se organizan en bloques separados por líneas en blanco.
+Cada bloque inicia con una línea "a" donde se puede poner el puntaje o score del alineamiento y debajo van las líneas "s", una por cada secuencia alineada. En esas líneas "s" se indica el nombre de la especie y cromosoma, la posición donde empieza, el tamaño alineado, la cadena (+ o -), el tamaño total de la secuencia y al final los nucleótidos usando "-" cuando hay huecos; un ejemplo sería este:
+##maf version=1
+a score=100.0
+s humano.chr1  100 10 + 1000 ATGC--ATGC
+s raton.chr1   200 12 + 1000 ATGCAAATGC

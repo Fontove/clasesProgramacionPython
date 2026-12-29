@@ -1,0 +1,105 @@
+###Tarea completa entregada
+### Nota: usas herramientas que no vimos en clase (ord() y chr() con aritmética de códigos para comparar y convertir letras, paridad con int(numero / 2)); explícame con tus palabras qué hace cada una y por qué la usaste.
+# 1. MiEsDigito
+def MiEsDigito(cadena):
+    if cadena == "":
+        return False
+    for caracter in cadena:
+        if not (ord('0') <= ord(caracter) and ord(caracter) <= ord('9')):
+            return False
+    return True
+
+assert( MiEsDigito("1234") == True ) # probamos si funciona con puros números
+assert( MiEsDigito("abcd") == False ) # probamos si funciona con puras letras
+assert( MiEsDigito("123a") == False ) # probamos si hay números y letras
+assert( MiEsDigito("12a4") == False ) # probamos que la letra esté a la mitad de los números
+
+
+# 2. MiConteo
+def MiConteo(cadena, caracter):
+    contador = 0
+    for letra in cadena:
+        if letra == caracter:
+            contador += 1
+    return contador
+
+assert( MiConteo("hola mundo","o") == 2 )
+assert( MiConteo("hola mundo","h") == 1 )
+assert( MiConteo("hola mundo"," ") == 1 )
+assert( MiConteo("hola mundo","r") == 0 )
+assert( MiConteo("hola mundo","!") == 0 )
+assert( MiConteo("hola mundo","") == 0 )
+assert( MiConteo("","A") == 0 )
+
+
+# 3. GCcontent
+def GCcontent(secuencia):
+    if len(secuencia) == 0:
+        return 0
+    contador = 0
+    for letra in secuencia:
+        if letra == "G" or letra == "C" or letra == "g" or letra == "c":
+            contador += 1
+    return contador / len(secuencia)
+
+assert( GCcontent("ATGC") == .5 )
+assert( GCcontent("") == 0 )
+assert( GCcontent("AAAA") == 0 )
+assert( GCcontent("ATgc") == .5 )
+assert( GCcontent("GGCC") == 1 )
+
+
+# 4. MiSwapCase
+def MiSwapCase(palabra):
+    nueva = ""
+    for letra in palabra:
+        if ord('A') <= ord(letra) and ord(letra) <= ord('Z'):
+            codigo = ord(letra) - ord('A') + ord('a')
+            letra = chr(codigo)
+        elif ord('a') <= ord(letra) and ord(letra) <= ord('z'):
+            codigo = ord(letra) - ord('a') + ord('A')
+            letra = chr(codigo)
+        nueva += letra
+    return nueva
+
+assert( MiSwapCase("hola") == "HOLA" ) # probamos si convierte puras minúsculas a mayúsculas
+assert( MiSwapCase("HOLA") == "hola" ) # probamos si convierte puras mayúsculas a minúsculas
+assert( MiSwapCase("HoLa") == "hOlA" ) # probamos si invierte mayúsculas y minúsculas mezcladas
+assert( MiSwapCase("Hola 123!") == "hOLA 123!" ) # probamos que no modifique números, espacios ni símbolos
+assert( MiSwapCase("") == "" ) # probamos qué hace con una cadena vacía
+
+
+# 5. MiCapitalize
+def MiCapitalize(palabra):
+    if palabra == "":
+        return ""
+    primeraLetra = palabra[0]
+    if ord('a') <= ord(primeraLetra) and ord(primeraLetra) <= ord('z'):
+        mayuscula = chr(ord(primeraLetra) - ord('a') + ord('A'))
+    else:
+        mayuscula = primeraLetra
+    nueva = mayuscula + palabra[1:]
+    return nueva
+
+assert( MiCapitalize("hola") == "Hola" ) # probamos si convierte la primera letra minúscula en mayúscula
+assert( MiCapitalize("Hola") == "Hola" ) # probamos qué pasa si la primera letra ya era mayúscula
+assert( MiCapitalize("123hola") == "123hola" ) # probamos si inicia con un número para verificar que no lo cambie
+assert( MiCapitalize(" hola") == " hola" ) # probamos qué pasa si inicia con un espacio
+assert( MiCapitalize("") == "" ) # probamos qué hace con una cadena vacía
+
+
+# 6. EsPar
+def EsPar(numero):
+    division = numero / 2
+    parteEntera = int(division)
+    parteDecimal = division - parteEntera
+    if parteDecimal == 0:
+        print("es par")
+    else:
+        print("es impar")
+
+EsPar(4) # probamos con un número par positivo (debe imprimir "es par")
+EsPar(5) # probamos con un número impar positivo (debe imprimir "es impar")
+EsPar(0) # probamos con el cero (debe imprimir "es par")
+EsPar(-4) # probamos con un número par negativo (debe imprimir "es par")
+EsPar(-3) # probamos con un número impar negativo (debe imprimir "es impar")
